@@ -1,0 +1,2 @@
+PC_ID,Link,Title,Sold_Date,Condition,Price_USD,CPU,CPU_Brand,GPU,GPU_Brand,RAM_GB,RAM_Type,Storage_GB,Storage_Type,PassMark_CPU_Score,PassMark_GPU_Score
+EXAMPLE-1,https://www.ebay.com/itm/EXAMPLE,"EXAMPLE ROW - delete before use: Ryzen 7 5800X / RTX 3070 gaming PC",2026-12-05,Used,950,Ryzen 7 5800X,AMD,GeForce RTX 3070 8GB,NVIDIA,32,DDR4,1000,NVMe SSD,,

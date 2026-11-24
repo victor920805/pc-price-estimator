@@ -1,0 +1,3 @@
+method,n,mape_pct,rmse
+Parts sum + global constant,292,13.983046924773063,272.4627956558729
+Parts sum + per-condition constant,292,13.755497373548836,269.4560106605574

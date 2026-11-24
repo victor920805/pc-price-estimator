@@ -1,0 +1,291 @@
+part,model_name,norm_key,base_key,score
+cpu,Core Ultra 5 225,ultra 5 225,ultra 5 225,30374.0
+cpu,Core Ultra 5 225F,ultra 5 225f,ultra 5 225f,30918.0
+cpu,Core Ultra 5 235T,ultra 5 235t,ultra 5 235t,30772.0
+cpu,Core Ultra 5 250K Plus,ultra 5 250k plus,ultra 5 250k plus,51490.0
+cpu,Core Ultra 5 250KF Plus,ultra 5 250kf plus,ultra 5 250kf plus,50833.0
+cpu,Core Ultra 7 265F,ultra 7 265f,ultra 7 265f,49557.0
+cpu,Core Ultra 7 265K,ultra 7 265k,ultra 7 265k,58564.0
+cpu,Core Ultra 7 265KF,ultra 7 265kf,ultra 7 265kf,58429.0
+cpu,Core Ultra 7 270K Plus,ultra 7 270k plus,ultra 7 270k plus,68492.0
+cpu,Core Ultra 9 285,ultra 9 285,ultra 9 285,57870.0
+cpu,Core Ultra 9 285K,ultra 9 285k,ultra 9 285k,67226.0
+cpu,Core i3-10100,i3-10100,i3-10100,8476.0
+cpu,Core i3-10105,i3-10105,i3-10105,8282.0
+cpu,Core i3-10105F,i3-10105f,i3-10105f,8860.0
+cpu,Core i3-12100,i3-12100,i3-12100,12547.0
+cpu,Core i3-12100F,i3-12100f,i3-12100f,13949.0
+cpu,Core i3-13100F,i3-13100f,i3-13100f,14650.0
+cpu,Core i3-13100T,i3-13100t,i3-13100t,12746.0
+cpu,Core i3-14100F,i3-14100f,i3-14100f,15401.0
+cpu,Core i3-9100,i3-9100,i3-9100,6631.0
+cpu,Core i3-9100F,i3-9100f,i3-9100f,6701.0
+cpu,Core i3-9300,i3-9300,i3-9300,7070.0
+cpu,Core i5-10400,i5-10400,i5-10400,11954.0
+cpu,Core i5-10400F,i5-10400f,i5-10400f,12092.0
+cpu,Core i5-10500,i5-10500,i5-10500,12864.0
+cpu,Core i5-10600K,i5-10600k,i5-10600k,14236.0
+cpu,Core i5-11400,i5-11400,i5-11400,16602.0
+cpu,Core i5-11400F,i5-11400f,i5-11400f,16863.0
+cpu,Core i5-11500,i5-11500,i5-11500,17049.0
+cpu,Core i5-11600,i5-11600,i5-11600,17956.0
+cpu,Core i5-11600KF,i5-11600kf,i5-11600kf,19376.0
+cpu,Core i5-12400,i5-12400,i5-12400,18838.0
+cpu,Core i5-12400F,i5-12400f,i5-12400f,19516.0
+cpu,Core i5-12400T,i5-12400t,i5-12400t,15599.0
+cpu,Core i5-12490F,i5-12490f,i5-12490f,20305.0
+cpu,Core i5-12500,i5-12500,i5-12500,19680.0
+cpu,Core i5-12500T,i5-12500t,i5-12500t,16307.0
+cpu,Core i5-12600,i5-12600,i5-12600,21270.0
+cpu,Core i5-12600K,i5-12600k,i5-12600k,27502.0
+cpu,Core i5-12600KF,i5-12600kf,i5-12600kf,27496.0
+cpu,Core i5-13400,i5-13400,i5-13400,23898.0
+cpu,Core i5-13400F,i5-13400f,i5-13400f,24870.0
+cpu,Core i5-13500T,i5-13500t,i5-13500t,22403.0
+cpu,Core i5-13600K,i5-13600k,i5-13600k,37426.0
+cpu,Core i5-13600KF,i5-13600kf,i5-13600kf,37288.0
+cpu,Core i5-14400,i5-14400,i5-14400,24944.0
+cpu,Core i5-14400F,i5-14400f,i5-14400f,25384.0
+cpu,Core i5-14600K,i5-14600k,i5-14600k,38335.0
+cpu,Core i5-14600KF,i5-14600kf,i5-14600kf,38215.0
+cpu,Core i5-7400,i5-7400,i5-7400,5482.0
+cpu,Core i5-7400T,i5-7400t,i5-7400t,4674.0
+cpu,Core i5-7500,i5-7500,i5-7500,6044.0
+cpu,Core i5-7600,i5-7600,i5-7600,6585.0
+cpu,Core i5-7600K,i5-7600k,i5-7600k,6815.0
+cpu,Core i5-8400,i5-8400,i5-8400,9235.0
+cpu,Core i5-8400T,i5-8400t,i5-8400t,7396.0
+cpu,Core i5-8500,i5-8500,i5-8500,9499.0
+cpu,Core i5-8600,i5-8600,i5-8600,9992.0
+cpu,Core i5-8600K,i5-8600k,i5-8600k,10132.0
+cpu,Core i5-9400,i5-9400,i5-9400,9350.0
+cpu,Core i5-9400F,i5-9400f,i5-9400f,9463.0
+cpu,Core i5-9500T,i5-9500t,i5-9500t,8012.0
+cpu,Core i5-9600,i5-9600,i5-9600,10329.0
+cpu,Core i5-9600K,i5-9600k,i5-9600k,10653.0
+cpu,Core i7-10700,i7-10700,i7-10700,15962.0
+cpu,Core i7-10700F,i7-10700f,i7-10700f,16079.0
+cpu,Core i7-10700K,i7-10700k,i7-10700k,18473.0
+cpu,Core i7-10700KF,i7-10700kf,i7-10700kf,18260.0
+cpu,Core i7-11700,i7-11700,i7-11700,20564.0
+cpu,Core i7-11700F,i7-11700f,i7-11700f,20748.0
+cpu,Core i7-11700K,i7-11700k,i7-11700k,24302.0
+cpu,Core i7-11700KF,i7-11700kf,i7-11700kf,23734.0
+cpu,Core i7-12700,i7-12700,i7-12700,29729.0
+cpu,Core i7-12700F,i7-12700f,i7-12700f,30133.0
+cpu,Core i7-12700K,i7-12700k,i7-12700k,34223.0
+cpu,Core i7-12700KF,i7-12700kf,i7-12700kf,33871.0
+cpu,Core i7-13700,i7-13700,i7-13700,35797.0
+cpu,Core i7-13700F,i7-13700f,i7-13700f,37694.0
+cpu,Core i7-13700K,i7-13700k,i7-13700k,45564.0
+cpu,Core i7-13700KF,i7-13700kf,i7-13700kf,45485.0
+cpu,Core i7-14700,i7-14700,i7-14700,40154.0
+cpu,Core i7-14700F,i7-14700f,i7-14700f,41232.0
+cpu,Core i7-14700K,i7-14700k,i7-14700k,51885.0
+cpu,Core i7-14700KF,i7-14700kf,i7-14700kf,51888.0
+cpu,Core i7-6800K,i7-6800k,i7-6800k,10691.0
+cpu,Core i7-6850K,i7-6850k,i7-6850k,11398.0
+cpu,Core i7-7700,i7-7700,i7-7700,8635.0
+cpu,Core i7-7700K,i7-7700k,i7-7700k,9632.0
+cpu,Core i7-7700T,i7-7700t,i7-7700t,7545.0
+cpu,Core i7-7800X,i7-7800x,i7-7800x,12997.0
+cpu,Core i7-7820X,i7-7820x,i7-7820x,17179.0
+cpu,Core i7-8700,i7-8700,i7-8700,12731.0
+cpu,Core i7-8700K,i7-8700k,i7-8700k,13553.0
+cpu,Core i7-9700,i7-9700,i7-9700,13166.0
+cpu,Core i7-9700F,i7-9700f,i7-9700f,13127.0
+cpu,Core i7-9700K,i7-9700k,i7-9700k,14397.0
+cpu,Core i7-9700KF,i7-9700kf,i7-9700kf,14256.0
+cpu,Core i7-9700T,i7-9700t,i7-9700t,10581.0
+cpu,Core i9-10850K,i9-10850k,i9-10850k,21850.0
+cpu,Core i9-10900K,i9-10900k,i9-10900k,22206.0
+cpu,Core i9-10900KF,i9-10900kf,i9-10900kf,22125.0
+cpu,Core i9-11900K,i9-11900k,i9-11900k,24883.0
+cpu,Core i9-11900KF,i9-11900kf,i9-11900kf,24504.0
+cpu,Core i9-12900,i9-12900,i9-12900,33588.0
+cpu,Core i9-12900K,i9-12900k,i9-12900k,41087.0
+cpu,Core i9-12900KF,i9-12900kf,i9-12900kf,40411.0
+cpu,Core i9-12900KS,i9-12900ks,i9-12900ks,43374.0
+cpu,Core i9-13900F,i9-13900f,i9-13900f,48037.0
+cpu,Core i9-13900K,i9-13900k,i9-13900k,58022.0
+cpu,Core i9-13900KF,i9-13900kf,i9-13900kf,57387.0
+cpu,Core i9-14900F,i9-14900f,i9-14900f,46449.0
+cpu,Core i9-14900K,i9-14900k,i9-14900k,58143.0
+cpu,Core i9-14900KF,i9-14900kf,i9-14900kf,58037.0
+cpu,Core i9-9900,i9-9900,i9-9900,16306.0
+cpu,Core i9-9900K,i9-9900k,i9-9900k,18015.0
+cpu,Core i9-9900X,i9-9900x,i9-9900x,21553.0
+cpu,Ryzen 3 2200G,ryzen 3 2200g,ryzen 3 2200g,6698.0
+cpu,Ryzen 3 3100,ryzen 3 3100,ryzen 3 3100,11504.0
+cpu,Ryzen 3 3200G,ryzen 3 3200g,ryzen 3 3200g,6969.0
+cpu,Ryzen 3 4100,ryzen 3 4100,ryzen 3 4100,11032.0
+cpu,Ryzen 5 1400,ryzen 5 1400,ryzen 5 1400,7748.0
+cpu,Ryzen 5 1500X,ryzen 5 1500x,ryzen 5 1500x,9064.0
+cpu,Ryzen 5 1600,ryzen 5 1600,ryzen 5 1600,12239.0
+cpu,Ryzen 5 1600AF,ryzen 5 1600af,ryzen 5 1600af,12239.0
+cpu,Ryzen 5 1600X,ryzen 5 1600x,ryzen 5 1600x,12985.0
+cpu,Ryzen 5 2400G,ryzen 5 2400g,ryzen 5 2400g,8706.0
+cpu,Ryzen 5 2600,ryzen 5 2600,ryzen 5 2600,13117.0
+cpu,Ryzen 5 2600X,ryzen 5 2600x,ryzen 5 2600x,13856.0
+cpu,Ryzen 5 3400G,ryzen 5 3400g,ryzen 5 3400g,9145.0
+cpu,Ryzen 5 3500,ryzen 5 3500,ryzen 5 3500,12742.0
+cpu,Ryzen 5 3500X,ryzen 5 3500x,ryzen 5 3500x,13161.0
+cpu,Ryzen 5 3600,ryzen 5 3600,ryzen 5 3600,17643.0
+cpu,Ryzen 5 3600X,ryzen 5 3600x,ryzen 5 3600x,18108.0
+cpu,Ryzen 5 3600XT,ryzen 5 3600xt,ryzen 5 3600xt,18500.0
+cpu,Ryzen 5 4500,ryzen 5 4500,ryzen 5 4500,15915.0
+cpu,Ryzen 5 5500,ryzen 5 5500,ryzen 5 5500,19246.0
+cpu,Ryzen 5 5500X3D,ryzen 5 5500x3d,ryzen 5 5500x3d,20267.0
+cpu,Ryzen 5 5600,ryzen 5 5600,ryzen 5 5600,21489.0
+cpu,Ryzen 5 5600G,ryzen 5 5600g,ryzen 5 5600g,19613.0
+cpu,Ryzen 5 5600GT,ryzen 5 5600gt,ryzen 5 5600gt,20074.0
+cpu,Ryzen 5 5600T,ryzen 5 5600t,ryzen 5 5600t,21824.0
+cpu,Ryzen 5 5600X,ryzen 5 5600x,ryzen 5 5600x,21820.0
+cpu,Ryzen 5 5600X3D,ryzen 5 5600x3d,ryzen 5 5600x3d,21959.0
+cpu,Ryzen 5 5600XT,ryzen 5 5600xt,ryzen 5 5600xt,22258.0
+cpu,Ryzen 5 7400F,ryzen 5 7400f,ryzen 5 7400f,25643.0
+cpu,Ryzen 5 7500F,ryzen 5 7500f,ryzen 5 7500f,26487.0
+cpu,Ryzen 5 7500X3D,ryzen 5 7500x3d,ryzen 5 7500x3d,25020.0
+cpu,Ryzen 5 7600,ryzen 5 7600,ryzen 5 7600,26961.0
+cpu,Ryzen 5 7600X,ryzen 5 7600x,ryzen 5 7600x,28253.0
+cpu,Ryzen 5 7600X3D,ryzen 5 7600x3d,ryzen 5 7600x3d,25845.0
+cpu,Ryzen 5 8400F,ryzen 5 8400f,ryzen 5 8400f,24353.0
+cpu,Ryzen 5 8500G,ryzen 5 8500g,ryzen 5 8500g,21343.0
+cpu,Ryzen 5 8600G,ryzen 5 8600g,ryzen 5 8600g,25165.0
+cpu,Ryzen 5 9600X,ryzen 5 9600x,ryzen 5 9600x,30004.0
+cpu,Ryzen 7 1700,ryzen 7 1700,ryzen 7 1700,14726.0
+cpu,Ryzen 7 1700X,ryzen 7 1700x,ryzen 7 1700x,15578.0
+cpu,Ryzen 7 1800X,ryzen 7 1800x,ryzen 7 1800x,16265.0
+cpu,Ryzen 7 2700,ryzen 7 2700,ryzen 7 2700,15576.0
+cpu,Ryzen 7 2700X,ryzen 7 2700x,ryzen 7 2700x,17407.0
+cpu,Ryzen 7 3700X,ryzen 7 3700x,ryzen 7 3700x,22373.0
+cpu,Ryzen 7 3800X,ryzen 7 3800x,ryzen 7 3800x,22942.0
+cpu,Ryzen 7 5700,ryzen 7 5700,ryzen 7 5700,24188.0
+cpu,Ryzen 7 5700G,ryzen 7 5700g,ryzen 7 5700g,24203.0
+cpu,Ryzen 7 5700X,ryzen 7 5700x,ryzen 7 5700x,26536.0
+cpu,Ryzen 7 5700X3D,ryzen 7 5700x3d,ryzen 7 5700x3d,26307.0
+cpu,Ryzen 7 5800,ryzen 7 5800,ryzen 7 5800,25626.0
+cpu,Ryzen 7 5800X,ryzen 7 5800x,ryzen 7 5800x,27649.0
+cpu,Ryzen 7 5800X3D,ryzen 7 5800x3d,ryzen 7 5800x3d,28291.0
+cpu,Ryzen 7 5800XT,ryzen 7 5800xt,ryzen 7 5800xt,28018.0
+cpu,Ryzen 7 7700,ryzen 7 7700,ryzen 7 7700,34307.0
+cpu,Ryzen 7 7700X,ryzen 7 7700x,ryzen 7 7700x,35470.0
+cpu,Ryzen 7 7700X3D,ryzen 7 7700x3d,ryzen 7 7700x3d,32742.0
+cpu,Ryzen 7 7800X3D,ryzen 7 7800x3d,ryzen 7 7800x3d,34280.0
+cpu,Ryzen 7 8700F,ryzen 7 8700f,ryzen 7 8700f,30819.0
+cpu,Ryzen 7 9700X,ryzen 7 9700x,ryzen 7 9700x,36911.0
+cpu,Ryzen 7 9800X3D,ryzen 7 9800x3d,ryzen 7 9800x3d,39911.0
+cpu,Ryzen 7 9850X3D,ryzen 7 9850x3d,ryzen 7 9850x3d,41308.0
+cpu,Ryzen 9 3900X,ryzen 9 3900x,ryzen 9 3900x,32463.0
+cpu,Ryzen 9 3900XT,ryzen 9 3900xt,ryzen 9 3900xt,32448.0
+cpu,Ryzen 9 3950X,ryzen 9 3950x,ryzen 9 3950x,38380.0
+cpu,Ryzen 9 5900X,ryzen 9 5900x,ryzen 9 5900x,38880.0
+cpu,Ryzen 9 5950X,ryzen 9 5950x,ryzen 9 5950x,45228.0
+cpu,Ryzen 9 7900,ryzen 9 7900,ryzen 9 7900,48007.0
+cpu,Ryzen 9 7900X,ryzen 9 7900x,ryzen 9 7900x,51205.0
+cpu,Ryzen 9 7900X3D,ryzen 9 7900x3d,ryzen 9 7900x3d,50197.0
+cpu,Ryzen 9 7950X,ryzen 9 7950x,ryzen 9 7950x,62116.0
+cpu,Ryzen 9 7950X3D,ryzen 9 7950x3d,ryzen 9 7950x3d,62303.0
+cpu,Ryzen 9 9900X,ryzen 9 9900x,ryzen 9 9900x,54274.0
+cpu,Ryzen 9 9900X3D,ryzen 9 9900x3d,ryzen 9 9900x3d,56038.0
+cpu,Ryzen 9 9950X,ryzen 9 9950x,ryzen 9 9950x,65677.0
+cpu,Ryzen 9 9950X3D,ryzen 9 9950x3d,ryzen 9 9950x3d,70108.0
+cpu,Xeon E5-1630 v4,xeon e5-1630 v4,xeon e5-1630 v4,7610.0
+cpu,Xeon E5-1650,xeon e5-1650,xeon e5-1650,8052.0
+cpu,Xeon E5-1680,xeon e5-1680,xeon e5-1680,9271.0
+gpu,Arc A580,arc a580,arc a580,12060.0
+gpu,Arc A750,arc a750,arc a750,12618.0
+gpu,Arc A770 16GB,arc a770 16gb,arc a770,13382.0
+gpu,Arc B570,arc b570,arc b570,14213.0
+gpu,Arc B580,arc b580,arc b580,16095.0
+gpu,GeForce GT 1030,gt 1030,gt 1030,2392.0
+gpu,GeForce GTX 1050 Ti,gtx 1050 ti,gtx 1050 ti,6368.0
+gpu,GeForce GTX 1060 3GB,gtx 1060 3gb,gtx 1060,10009.0
+gpu,GeForce GTX 1060 6GB,gtx 1060 6gb,gtx 1060,10009.0
+gpu,GeForce GTX 1070,gtx 1070,gtx 1070,13510.0
+gpu,GeForce GTX 1070 Ti,gtx 1070 ti,gtx 1070 ti,14679.0
+gpu,GeForce GTX 1080,gtx 1080,gtx 1080,15608.0
+gpu,GeForce GTX 1080 Ti,gtx 1080 ti,gtx 1080 ti,18597.0
+gpu,GeForce GTX 1630,gtx 1630,gtx 1630,4967.0
+gpu,GeForce GTX 1650,gtx 1650,gtx 1650,7861.0
+gpu,GeForce GTX 1650 SUPER,gtx 1650 super,gtx 1650 super,10188.0
+gpu,GeForce GTX 1660,gtx 1660,gtx 1660,11612.0
+gpu,GeForce GTX 1660 SUPER,gtx 1660 super,gtx 1660 super,12654.0
+gpu,GeForce GTX 1660 Ti,gtx 1660 ti,gtx 1660 ti,12539.0
+gpu,GeForce GTX 950,gtx 950,gtx 950,5353.0
+gpu,GeForce RTX 2060,rtx 2060,rtx 2060,15912.0
+gpu,GeForce RTX 2060 12GB,rtx 2060 12gb,rtx 2060,15912.0
+gpu,GeForce RTX 2060 SUPER,rtx 2060 super,rtx 2060 super,16449.0
+gpu,GeForce RTX 2070,rtx 2070,rtx 2070,16056.0
+gpu,GeForce RTX 2070 SUPER,rtx 2070 super,rtx 2070 super,18120.0
+gpu,GeForce RTX 2080,rtx 2080,rtx 2080,18561.0
+gpu,GeForce RTX 2080 SUPER,rtx 2080 super,rtx 2080 super,19386.0
+gpu,GeForce RTX 2080 Ti,rtx 2080 ti,rtx 2080 ti,21395.0
+gpu,GeForce RTX 3050,rtx 3050,rtx 3050,12450.0
+gpu,GeForce RTX 3050 8GB,rtx 3050 8gb,rtx 3050,12450.0
+gpu,GeForce RTX 3060,rtx 3060,rtx 3060,16871.0
+gpu,GeForce RTX 3060 8GB,rtx 3060 8gb,rtx 3060,16871.0
+gpu,GeForce RTX 3060 Ti,rtx 3060 ti,rtx 3060 ti,20205.0
+gpu,GeForce RTX 3070,rtx 3070,rtx 3070,22058.0
+gpu,GeForce RTX 3070 Ti,rtx 3070 ti,rtx 3070 ti,23153.0
+gpu,GeForce RTX 3080,rtx 3080,rtx 3080,26553.0
+gpu,GeForce RTX 3080 12GB,rtx 3080 12gb,rtx 3080,26553.0
+gpu,GeForce RTX 3080 Ti,rtx 3080 ti,rtx 3080 ti,26719.0
+gpu,GeForce RTX 3090,rtx 3090,rtx 3090,26456.0
+gpu,GeForce RTX 4060,rtx 4060,rtx 4060,19476.0
+gpu,GeForce RTX 4060 Ti,rtx 4060 ti,rtx 4060 ti,22596.0
+gpu,GeForce RTX 4060 Ti 16GB,rtx 4060 ti 16gb,rtx 4060 ti,22596.0
+gpu,GeForce RTX 4070,rtx 4070,rtx 4070,26851.0
+gpu,GeForce RTX 4070 Super,rtx 4070 super,rtx 4070 super,29938.0
+gpu,GeForce RTX 4070 Ti,rtx 4070 ti,rtx 4070 ti,31514.0
+gpu,GeForce RTX 4070 Ti Super,rtx 4070 ti super,rtx 4070 ti super,31848.0
+gpu,GeForce RTX 4080,rtx 4080,rtx 4080,34441.0
+gpu,GeForce RTX 4080 Super,rtx 4080 super,rtx 4080 super,34213.0
+gpu,GeForce RTX 4090,rtx 4090,rtx 4090,38012.0
+gpu,GeForce RTX 5050,rtx 5050,rtx 5050,16688.0
+gpu,GeForce RTX 5060,rtx 5060,rtx 5060,20578.0
+gpu,GeForce RTX 5060 Ti 16GB,rtx 5060 ti 16gb,rtx 5060 ti,22634.0
+gpu,GeForce RTX 5060 Ti 8GB,rtx 5060 ti 8gb,rtx 5060 ti,22634.0
+gpu,GeForce RTX 5070,rtx 5070,rtx 5070,28682.0
+gpu,GeForce RTX 5070 Ti,rtx 5070 ti,rtx 5070 ti,32329.0
+gpu,GeForce RTX 5080,rtx 5080,rtx 5080,35651.0
+gpu,GeForce RTX 5090,rtx 5090,rtx 5090,39033.0
+gpu,Geforce Rtx 5060 Ti,geforce rtx 5060 ti,geforce rtx 5060 ti,22634.0
+gpu,Radeon RX 480,rx 480,rx 480,8525.0
+gpu,Radeon RX 550,rx 550,rx 550,2699.0
+gpu,Radeon RX 5500 XT,rx 5500 xt,rx 5500 xt,9038.0
+gpu,Radeon RX 5600 XT,rx 5600 xt,rx 5600 xt,13374.0
+gpu,Radeon RX 570,rx 570,rx 570,14185.0
+gpu,Radeon RX 5700,rx 5700,rx 5700,14185.0
+gpu,Radeon RX 5700 XT,rx 5700 xt,rx 5700 xt,16016.0
+gpu,Radeon RX 580,rx 580,rx 580,8781.0
+gpu,Radeon RX 580 8GB,rx 580 8gb,rx 580,8781.0
+gpu,Radeon RX 590,rx 590,rx 590,9272.0
+gpu,Radeon RX 6400,rx 6400,rx 6400,7755.0
+gpu,Radeon RX 6500 XT,rx 6500 xt,rx 6500 xt,9619.0
+gpu,Radeon RX 6600,rx 6600,rx 6600,15030.0
+gpu,Radeon RX 6600 XT,rx 6600 xt,rx 6600 xt,16447.0
+gpu,Radeon RX 6650 XT,rx 6650 xt,rx 6650 xt,17087.0
+gpu,Radeon RX 6700 XT,rx 6700 xt,rx 6700 xt,19711.0
+gpu,Radeon RX 6750 GRE,rx 6750 gre,rx 6750 gre,20410.0
+gpu,Radeon RX 6750 XT,rx 6750 xt,rx 6750 xt,20704.0
+gpu,Radeon RX 6800,rx 6800,rx 6800,22044.0
+gpu,Radeon RX 6800 XT,rx 6800 xt,rx 6800 xt,25118.0
+gpu,Radeon RX 6900 XT,rx 6900 xt,rx 6900 xt,26630.0
+gpu,Radeon RX 6950 XT,rx 6950 xt,rx 6950 xt,28079.0
+gpu,Radeon RX 7600,rx 7600,rx 7600,16428.0
+gpu,Radeon RX 7600 XT,rx 7600 xt,rx 7600 xt,17370.0
+gpu,Radeon RX 7700 XT,rx 7700 xt,rx 7700 xt,22797.0
+gpu,Radeon RX 7800 XT,rx 7800 xt,rx 7800 xt,24482.0
+gpu,Radeon RX 7900 GRE,rx 7900 gre,rx 7900 gre,27454.0
+gpu,Radeon RX 7900 XT,rx 7900 xt,rx 7900 xt,29126.0
+gpu,Radeon RX 7900 XTX,rx 7900 xtx,rx 7900 xtx,31468.0
+gpu,Radeon RX 9060 XT,rx 9060 xt,rx 9060 xt,20146.0
+gpu,Radeon RX 9060 XT 16GB,rx 9060 xt 16gb,rx 9060 xt,20146.0
+gpu,Radeon RX 9060 XT 8GB,rx 9060 xt 8gb,rx 9060 xt,20146.0
+gpu,Radeon RX 9070,rx 9070,rx 9070,25373.0
+gpu,Radeon RX 9070 GRE,rx 9070 gre,rx 9070 gre,23218.0
+gpu,Radeon RX 9070 XT,rx 9070 xt,rx 9070 xt,26928.0
+gpu,Radeon RX VEGA 56,rx vega 56,rx vega 56,12911.0
+gpu,Radeon RX VEGA 64,rx vega 64,rx vega 64,13827.0
+gpu,TITAN Xp,titan xp,titan xp,18739.0
