@@ -25,6 +25,9 @@ Methods output (one column each):
   pred_direct_hgb     -- direct whole-PC gradient boosting trained on Jawa (bonus comparison)
   pred_direct_ridge   -- direct whole-PC Ridge trained on Jawa
   pred_hybrid         -- Ridge on log(parts sum) + specs, trained on Jawa
+  pred_ebay_pooled    -- RECOMMENDED: Ridge on log part estimates + prebuilt/HDD/market flags, trained on
+                         Jawa + the eBay dev set (ebay_model.py); dev rows that are also in the input are
+                         left out of its training data, so scoring the dev set itself stays out-of-sample
 """
 import argparse
 from pathlib import Path
@@ -33,6 +36,8 @@ import numpy as np
 import pandas as pd
 
 from build_train_val_v2 import norm_cpu, norm_gpu, norm_gpu_base
+import ebay_model
+from cv_eval import train_best_part_models
 from direct_whole_pc import fit_direct_models, predict_direct
 from estimate_whole_pc import load_jawa_sold, metrics, predict_whole_pc, train_final_part_models
 from stats_utils import paired_tests
@@ -62,6 +67,7 @@ METHOD_COLS = {
     "Direct gradient boosting": "pred_direct_hgb",
     "Direct Ridge": "pred_direct_ridge",
     "Hybrid (Ridge on parts sum + specs)": "pred_hybrid",
+    "eBay-calibrated pooled Ridge": "pred_ebay_pooled",
 }
 
 
@@ -128,11 +134,22 @@ def main():
     preds = {"Parts sum + per-condition constant": ref["predicted_price"].to_numpy(),
              **predict_direct(fitted, pcs, ref["parts_sum"])}
 
+    best_parts = train_best_part_models(ebay_model.BEST_PARTS)
+    dev = ebay_model.load_dev()
+    if "PC_ID" in pcs.columns:
+        dev = dev[~dev["PC_ID"].isin(pcs["PC_ID"].astype(str))]
+    if len(dev):
+        pooled = ebay_model.fit(best_parts, pd.concat(load_jawa_sold(), ignore_index=True), dev)
+        preds["eBay-calibrated pooled Ridge"] = ebay_model.predict(pooled, best_parts, pcs)
+    else:
+        print("NOTE: every eBay dev PC is in the input, so the eBay-calibrated model is skipped "
+              "(run ebay_model.py for its cross-validated dev score)")
+
     out = pcs.copy()
     for part in ["cpu", "gpu", "ram", "ssd", "parts_sum", "secondary"]:
         out[f"est_{part}"] = ref[part].values
-    for name, col in METHOD_COLS.items():
-        out[col] = preds[name]
+    for name, pred in preds.items():
+        out[METHOD_COLS[name]] = pred
     Path(args.out).parent.mkdir(parents=True, exist_ok=True)
     out.to_csv(args.out, index=False)
     print(f"Saved predictions to {args.out}")

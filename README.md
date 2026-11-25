@@ -67,6 +67,9 @@ cd src
 ../.venv/bin/python train_models.py         # per-part models + significance tests -> results/part_model_eval.csv, significance_tests.csv
 ../.venv/bin/python estimate_whole_pc.py    # whole-PC estimate + evaluation -> results/whole_pc_*.csv, secondary_constants.csv
 ../.venv/bin/python direct_whole_pc.py      # bonus direct-model comparison -> results/direct_vs_parts_sum.csv
+../.venv/bin/python cv_eval.py              # grouped CV, parts + whole PC -> results/cv_part_models.csv, cv_whole_pc.csv
+python3 ../parse_ebay_pc_html.py ../data_v2/ebay_pcs_sold ../data/dev_ebay/ebay_dev_pcs.csv ../data/dev_ebay/ebay_dev_pcs_review.csv
+../.venv/bin/python ebay_model.py           # eBay-calibrated model, CV on the eBay dev set -> results/ebay_dev_eval.csv
 # December: price the official eBay test set
 ../.venv/bin/python predict_new_pcs.py ../data/test_ebay/ebay_test_pcs.csv   # -> results/test_predictions.csv
 ```
@@ -120,7 +123,7 @@ MAPE on the held-out-model validation set:
 
 | Part | Baseline (median lookup) | Ridge regression | Gradient boosting | **Best** |
 |------|---------------------------|-------------------|---------------------|----------|
-| CPU  | 34.55% | **17.67%** | 27.70% | Ridge |
+| CPU  | 34.55% | **17.51%** | 25.81% | Ridge |
 | GPU  | 63.80% | **19.83%** | 29.39% | Ridge |
 | RAM  | 31.98% | **21.01%** | 31.37% | Ridge |
 | SSD  | 66.59% | **14.23%** | 27.12% | Ridge |
@@ -148,7 +151,7 @@ paired t-test alongside):
 
 | Part | Ridge vs baseline | Boosting vs baseline | Ridge vs boosting |
 |------|-------------------|----------------------|-------------------|
-| CPU  | -16.9 pts, p < 1e-100 | -6.9 pts, p < 1e-70 | Ridge better, p < 1e-100 |
+| CPU  | -17.0 pts, p < 1e-100 | -8.7 pts, p < 1e-100 | Ridge better, p < 1e-100 |
 | GPU  | -44.0 pts, p < 1e-200 | -34.4 pts, p < 1e-150 | Ridge better, p < 1e-200 |
 | RAM  | -11.0 pts, p = 3e-13 | -0.6 pts, Wilcoxon p = 0.015 / t-test p = 0.38 | Ridge better, p < 1e-20 |
 | SSD  | -52.4 pts, p ≈ 0 | -39.5 pts, p ≈ 0 | Ridge better, p < 1e-200 |
@@ -162,7 +165,7 @@ each method wins on (Ridge beats baseline on 4/5 CPU models and 4/5 GPU models).
 ## Whole-PC estimate (`results/whole_pc_eval.csv`)
 
 Pipeline: predict GPU/CPU/RAM/SSD price separately (best model per part, trained on all available
-eBay data), sum them, add a learned constant for secondary parts (motherboard/case/cooling/PSU),
+eBay data; hard drives are priced at $0, since the storage model only knows SSDs), sum them, add a learned constant for secondary parts (motherboard/case/cooling/PSU),
 then compare against real Jawa sold prices.
 
 Secondary-parts constant = median(actual sold price - sum of 4 part predictions) on Jawa **train**
@@ -170,17 +173,16 @@ Secondary-parts constant = median(actual sold price - sum of 4 part predictions)
 
 | Constant | Values | Jawa val MAPE | RMSE |
 |----------|--------|---------------|------|
-| Global (original) | $282.45 for every PC | 13.98% | $272.46 |
-| **Per condition (current default)** | bnib $300 / bnob $288 / used $287 / used-good $221; others (e.g. refurbished, <30 rows) fall back to global | **13.76%** | **$269.46** |
+| Global (original) | $282.49 for every PC | 13.50% | $271.31 |
+| **Per condition (current default)** | bnib $300 / bnob $288 / used $286 / used-good $225; others (e.g. refurbished, <30 rows) fall back to global | **13.30%** | **$268.40** |
 
-The per-condition version mainly fixes `used-good` PCs (val MAPE 16.4% → 13.3%), which the global
+The per-condition version mainly fixes `used-good` PCs (val MAPE 15.2% → 12.4%), which the global
 constant over-priced. Overall the gain is small and **not statistically significant** (paired Wilcoxon
-p = 0.42, t-test p = 0.12). It's kept as the default because it fixes a known bias and doesn't hurt
-the other buckets meaningfully (bnib 16.4% → 16.7%, the rest roughly unchanged).
+p = 0.31, t-test p = 0.13). It's kept as the default because it fixes a known bias and doesn't hurt
+the other buckets meaningfully (bnib 16.0% → 16.3%, the rest roughly unchanged).
 
-This meets the proposal's "within ~20% is useful" target. Note this is evaluated against Jawa data,
-not the project's official eBay test set (which doesn't exist yet) -- it's an interim sanity check
-on the whole pipeline, not the final result.
+This meets the proposal's "within ~20% is useful" target **on Jawa only**. On real eBay sales it
+doesn't transfer: see "eBay dev set" below.
 
 ## Bonus: direct whole-PC model vs parts sum (`results/direct_vs_parts_sum.csv`)
 
@@ -191,17 +193,45 @@ picked by 5-fold CV on train only, and evaluated on the same 292 Jawa val PCs (s
 
 | Method | Jawa val MAPE | RMSE | vs parts sum (paired Wilcoxon) |
 |--------|---------------|------|--------------------------------|
-| Parts sum + per-condition constant | 13.76% | $269 | -- |
-| Direct Ridge | 12.72% | $282 | -1.0 pts, p = 0.12 (n.s.) |
-| Hybrid (Ridge on log parts sum + specs) | 12.56% | $269 | -1.2 pts, p = 0.02 |
-| **Direct gradient boosting** | **10.46%** | **$200** | -3.3 pts, p = 6e-6 |
+| Parts sum + per-condition constant | 13.30% | $268 | -- |
+| Direct Ridge | 12.72% | $282 | -0.6 pts, p = 0.19 (n.s.) |
+| Hybrid (Ridge on log parts sum + specs) | 12.45% | $267 | -0.9 pts, p = 0.04 |
+| **Direct gradient boosting** | **10.46%** | **$200** | -2.8 pts, p = 1e-4 |
 
 On Jawa data, the direct boosting model is clearly the most accurate. **But this comparison favors
 the direct models**: they're trained and tested on Jawa.gg prices (the same market), while the parts-sum
 method learns part prices from eBay and takes only one constant per condition from Jawa. The official
 test set is eBay whole-PC sales, a different market from Jawa. So the real question, which model
-transfers better to eBay, can only be answered on the December test set. `predict_new_pcs.py` outputs
-all four methods side by side for exactly that comparison.
+transfers better to eBay, can only be answered on eBay data (next section). Also, the Jawa train/val split
+is random by PC, so 99% of val GPU models are in train; split by GPU model instead (`cv_eval.py`), direct
+boosting drops from 10.4% to 13.3% MAPE and its lead over parts sum shrinks to ~0.9 pts.
+
+## eBay dev set and the eBay-calibrated model (`results/ebay_dev_eval.csv`)
+
+`parse_ebay_pc_html.py` turns saved eBay sold whole-PC search pages (`data_v2/ebay_pcs_sold/`, searches
+listed in `ebay_sold_urls.md`) into `data/dev_ebay/ebay_dev_pcs.csv`: 310 used PCs sold up to 2026-11-24
+whose title gives CPU, GPU, RAM and storage (101 of them from the generic "gaming pc" searches the December
+test set will use; the rest from prebuilt-brand searches). Listings it can't fully parse go to
+`ebay_dev_pcs_review.csv` with a link, for filling in by hand. The December test set stays separate
+(sold 2026-12-01 or later).
+
+**The Jawa-calibrated pipeline overprices eBay PCs badly**: median +29%, 42% MAPE. eBay PCs, prebuilts
+especially, sell for much less than the same parts would on Jawa, and the flat ~$285 secondary-parts
+constant is more than a cheap old PC sells for in total.
+
+`ebay_model.py` fixes this: Ridge on log(price) over the four log part estimates (grouped-CV-best part
+models) plus prebuilt / HDD flags, trained on Jawa and eBay dev PCs together with a market flag and a
+market x log(parts sum) term, so Jawa supplies how parts combine and eBay sets the price level and slope.
+5-fold CV on the eBay dev set, grouped by GPU model:
+
+| Method | eBay MAPE | median APE | within 20% | generic-search PCs MAPE |
+|--------|-----------|------------|------------|--------------------------|
+| Parts sum + Jawa constant | 42.3% | 29.7% | 32% | 50.6% |
+| **eBay-calibrated pooled Ridge** | **20.0%** | **14.2%** | **62%** | **23.1%** |
+
+(paired Wilcoxon p ≈ 0). Its errors have no systematic lean by price tier (median signed error within
+±2% in every price quintile) or by prebuilt vs custom. `predict_new_pcs.py` outputs it as `pred_ebay_pooled`,
+trained on Jawa plus every dev PC not in the input file.
 
 ## Known limitations / open issues
 
@@ -210,9 +240,9 @@ all four methods side by side for exactly that comparison.
    other value), so condition only enters through that constant. The gain is small and not significant.
    For the eBay test set, eBay condition wording (New / Open box / Used / Seller refurbished) is mapped
    onto the Jawa buckets in `predict_new_pcs.py`.
-2. **`i5-6500` has no PassMark score match** in the lookup table (too old/rare for the Jawa-sourced
-   lookup to include) -- affects 20 rows (0.46%) of the CPU training data, currently backfilled with the
-   training-set median score. Small enough to leave as-is, but worth noting as a data gap.
+2. **The PassMark lookup only covers CPUs/GPUs seen in Jawa**, so older parts common in eBay prebuilts
+   (i7-6700, i7-4770, GTX 960, ...) have no score. Their eBay part rows (e.g. 20 `i5-6500` rows) are
+   dropped from training, and whole PCs with them can't be priced well until their scores are added.
 3. **Jawa whole-PC data has no sale date column**, so `days_before_ref` (how recently a part sold,
    which matters a lot given how fast GPU/RAM prices move -- flagged explicitly in the proposal
    feedback) can't be computed for it and is hardcoded to 0 (i.e., "as recent as our newest eBay
