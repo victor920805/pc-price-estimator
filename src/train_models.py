@@ -71,14 +71,13 @@ FEATURE_SPEC = {
 def load_part(part: str):
     train = pd.read_csv(DATA / f"{part}_train.csv")
     val = pd.read_csv(DATA / f"{part}_val.csv")
-    # drop rows with missing target or missing score (e.g. i5-6500 with no PassMark match)
-    # Only drop rows missing the TARGET -- missing feature values are handled by the
-    # SimpleImputer inside the pipeline, so we deliberately do NOT dropna on features
-    # here (doing so previously threw away most of the RAM rows, since cas_latency
-    # alone is missing on 1123/1530 of them).
-    train = train.dropna(subset=[TARGET])
-    val = val.dropna(subset=[TARGET])
     spec = FEATURE_SPEC[part]
+    # Drops rows missing the target or the PassMark score (i5-6500 has no match), since an
+    # imputed median score misprices a part badly. Other missing features are left to the
+    # pipeline's imputer: dropping on them would throw away most RAM rows (cas_latency)
+    required = [TARGET] + [c for c in ["score"] if c in spec["numeric"]]
+    train = train.dropna(subset=required)
+    val = val.dropna(subset=required)
     return train, val, spec
 
 

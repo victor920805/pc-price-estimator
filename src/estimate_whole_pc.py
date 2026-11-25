@@ -138,8 +138,15 @@ def predict_parts(pcs: pd.DataFrame, models) -> pd.DataFrame:
         X = build_part_input(pcs, part, spec, ref_date)
         pred = model.predict(X)
         preds[part] = np.exp(pred) if use_log else pred
+    # Prices hard drives at zero: the storage model only knows SSDs and overprices HDDs several times
+    # over, while a used HDD adds little to a PC's price
+    preds.loc[is_hdd(pcs), "ssd"] = 0.0
     preds["parts_sum"] = preds[["cpu", "gpu", "ram", "ssd"]].sum(axis=1)
     return preds
+
+
+def is_hdd(pcs: pd.DataFrame) -> pd.Series:
+    return pcs["Storage_Type"].astype(str).str.contains("hdd", case=False)
 
 
 def normalize_condition(cond: pd.Series) -> pd.Series:
