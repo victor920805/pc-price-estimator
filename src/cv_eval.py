@@ -23,6 +23,7 @@ from sklearn.model_selection import GroupKFold, KFold, LeaveOneGroupOut
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import FunctionTransformer, OneHotEncoder, StandardScaler
 
+from gpu_features import gpu_features
 from direct_whole_pc import fit_direct_models, predict_direct
 from estimate_whole_pc import (build_model, fit_secondary_constants, load_jawa_sold, metrics, predict_parts,
                                predict_whole_pc, train_final_part_models)
@@ -80,17 +81,44 @@ def part_methods(part, spec) -> dict:
                          ("model", HistGradientBoostingRegressor(learning_rate=0.05, max_iter=100, max_leaf_nodes=8,
                                                                  min_samples_leaf=50, random_state=42))])
 
-    return {
+    methods = {
         CURRENT_PART: (lambda: build_model("ridge", spec), current_log),
         "Gradient boosting (current)": (lambda: build_model("tree", spec), current_log),
         "Ridge log-log": (loglog, True),
         "Ridge log-log + residual tree": (lambda: RidgePlusResidualTree(loglog(), residual_tree()), True),
     }
+    if part == "gpu":
+        methods.update(gpu_feature_methods(spec, current_log))
+    return methods
+
+
+# GPU chip vendor + generation variants (see gpu_features.py), same Ridge / log-price setup as the
+# current GPU model, just with extra columns. Generation as a category can't help a held-out model
+# whose whole generation lands in one fold (one-hot ignores unseen categories); release year as a
+# number still can, so both are tried.
+GPU_FEATURE_SETS = {
+    "Ridge + vendor/generation": (["gpu_vendor", "gpu_generation"], []),
+    "Ridge + vendor/release year/VRAM": (["gpu_vendor"], ["gpu_release_year", "gpu_vram_gb"]),
+    "Ridge + vendor/generation/release year/VRAM": (["gpu_vendor", "gpu_generation"],
+                                                     ["gpu_release_year", "gpu_vram_gb"]),
+}
+
+
+def gpu_feature_methods(spec, log_target) -> dict:
+    out = {}
+    for name, (cats, nums) in GPU_FEATURE_SETS.items():
+        extended = {**spec, "numeric": spec["numeric"] + nums, "categorical": spec["categorical"] + cats}
+        out[name] = ((lambda e=extended: Pipeline([("pre", make_preprocessor(e, scale_numeric=True)),
+                                                   ("model", Ridge(alpha=1.0))])), log_target)
+    return out
 
 
 def load_all_rows(part):
     train, val, spec = load_part(part)
-    return pd.concat([train, val], ignore_index=True), spec
+    full = pd.concat([train, val], ignore_index=True)
+    if part == "gpu":
+        full = pd.concat([full, gpu_features(full["model_query"])], axis=1)
+    return full, spec
 
 
 def out_of_fold(make, log_target, X, y, splitter, groups):
@@ -105,7 +133,7 @@ def evaluate_parts():
     rows, best = [], {}
     for part in KEY_FEATURE:
         full, spec = load_all_rows(part)
-        X = full[spec["numeric"] + spec["categorical"]]
+        X = full
         y = full["price"].to_numpy()
         groups = full["model_query"].to_numpy()
         n_models = len(np.unique(groups))
@@ -141,7 +169,8 @@ def train_best_part_models(best) -> dict:
         full, spec = load_all_rows(part)
         make, log_target = part_methods(part, spec)[name]
         y = full["price"].to_numpy()
-        model = make().fit(full[spec["numeric"] + spec["categorical"]], np.log(y) if log_target else y)
+        # Whole frame: models pick their own columns by name (the GPU feature variants need extra ones)
+        model = make().fit(full, np.log(y) if log_target else y)
         models[part] = (model, spec, log_target, pd.to_datetime(full["sold_date"], errors="coerce").max())
     return models
 

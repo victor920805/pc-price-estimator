@@ -1,0 +1,5 @@
+evaluation,n,current_mape_pct,new_mape_pct,groups_new_better,n_groups,wilcoxon_p_new_better
+"GPU parts, grouped 5-fold by model",15897,29.361491387432448,14.835829558682613,17.0,23.0,0.0
+"GPU parts, leave-one-model-out",15897,28.413823021819237,15.743979399523369,16.0,23.0,0.0
+"GPU parts, leave-one-generation-out",15897,30.420441504569904,22.380295740111105,6.0,10.0,0.0
+"Whole PCs, eBay dev set, eBay-calibrated pooled Ridge",310,19.527596077037728,22.946909073981395,,,0.9999987589911042

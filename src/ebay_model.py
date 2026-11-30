@@ -28,6 +28,9 @@ DEV = ROOT / "data" / "dev_ebay" / "ebay_dev_pcs.csv"
 RESULTS = ROOT / "results"
 
 # Grouped-CV winners per part, from results/cv_part_models.csv
+# GPU stays on "Ridge (current)": the vendor/generation/VRAM variant wins grouped CV on GPU parts (14.8% vs
+# 29.4% pooled MAPE) but makes this whole-PC model worse on the eBay dev set (22.9% vs 19.5%), mainly because
+# whole-PC listings rarely state VRAM -- see results/gpu_feature_eval.csv
 BEST_PARTS = {"cpu": "Ridge log-log", "gpu": "Ridge (current)", "ram": "Ridge log-log + residual tree",
               "ssd": "Ridge log-log"}
 PREBUILT = (r"\b(?:dell|alienware|hp|omen|lenovo|legion|cyberpower|cyberpowerpc|ibuypower|skytech|nzxt|acer"
