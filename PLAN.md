@@ -29,9 +29,12 @@ parts_all.csv 只有 15 款 CPU / 15 款 GPU，但 jawa 整機資料裡出現 **
 ## 進度（2026-11-23）
 - ✅ 1–4：Baseline / Ridge / 樹模型 / 零件加總，四個零件都是 Ridge 最好。
 - ✅ 5：配對顯著性檢定（Wilcoxon + paired t），見 `results/significance_tests.csv`。Ridge 在四個零件上都顯著勝過 baseline。
-- ✅ 固定加價改成依成色分組：Jawa val MAPE 13.98% → 13.76%，主要改善 used-good，但整體不顯著（p=0.42）。
+- ✅ 固定加價改成依成色分組：Jawa val MAPE 13.50% → 13.30%（含硬碟修正），主要改善 used-good，但整體不顯著（p=0.42）。
 - ✅ 6（加分項）：直接預測整機。在 Jawa val 上 gradient boosting 10.46% 最準（顯著），但它是在 Jawa 市場上自訓自測，對 eBay 測試集不一定佔優，要等 12 月測試集才能定論。
 - ✅ 12 月測試集準備：`data/test_ebay/ebay_test_pcs_TEMPLATE.csv`（必填 `Sold_Date`）＋ `src/predict_new_pcs.py`（四種方法並列輸出、有實際售價時自動評分）。
+- ✅ 按型號分組交叉驗證（`cv_eval.py`）：單次留出低估了零件誤差；Jawa 改按 GPU 分組後，直接 boosting 從 10.4% 變 13.3%。
+- ✅ eBay 開發集（2026-11-24 前成交，310 台，`parse_ebay_pc_html.py`）：Jawa 校準的零件加總在 eBay 上 MAPE 42%（系統性高估 ~29%）。
+- ✅ eBay 校準模型（`ebay_model.py`，Jawa + eBay 合併訓練、加市場標記）：eBay 開發集 CV MAPE 20.0%，中位誤差 14.2%，62% 在 20% 以內。建議 12 月測試以它為主方法（待隊友確認）。
 - ⏳ 剩下：收集 ~100 台 eBay 整機測試資料，跑 `predict_new_pcs.py` 得到正式結果。
 
 ## 待確認事項（需跟隊友對）

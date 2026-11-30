@@ -68,15 +68,19 @@ def preprocessor(numeric, scale: bool):
     return ColumnTransformer([("num", Pipeline(num_steps), numeric), ("cat", cat, CATEGORICAL)])
 
 
-def fit_cv(pipe, grid, X, y):
-    cv = KFold(n_splits=5, shuffle=True, random_state=42)
+def fit_cv(pipe, grid, X, y, cv=None, groups=None):
+    if cv is None:
+        cv = KFold(n_splits=5, shuffle=True, random_state=42)
     search = GridSearchCV(pipe, grid, cv=cv, scoring="neg_mean_absolute_error", n_jobs=-1)
-    search.fit(X, y)
+    search.fit(X, y, groups=groups)
     return search.best_estimator_, search.best_params_
 
 
-def fit_direct_models(models, jawa_train, verbose: bool = True):
-    """Fit the direct and hybrid models on Jawa train (sold). Returns (fitted, train_parts, consts)."""
+def fit_direct_models(models, jawa_train, verbose: bool = True, cv=None, groups=None):
+    """Fit the direct and hybrid models on Jawa train (sold). Returns (fitted, train_parts, consts).
+
+    `cv` / `groups` override the default shuffled 5-fold hyperparameter search (e.g. GroupKFold by GPU).
+    """
     y_train = np.log(jawa_train["Price_USD"].to_numpy())
     train_parts = predict_parts(jawa_train, models)
     consts = fit_secondary_constants(jawa_train, train_parts["parts_sum"], per_condition=True)
@@ -85,15 +89,15 @@ def fit_direct_models(models, jawa_train, verbose: bool = True):
 
     alphas = {"model__alpha": [0.1, 0.3, 1, 3, 10, 30]}
     ridge, ridge_p = fit_cv(Pipeline([("pre", preprocessor(NUMERIC, True)), ("model", Ridge())]),
-                            alphas, X_train, y_train)
+                            alphas, X_train, y_train, cv, groups)
     hgb, hgb_p = fit_cv(
         Pipeline([("pre", preprocessor(NUMERIC, False)), ("model", HistGradientBoostingRegressor(random_state=42))]),
         {"model__learning_rate": [0.03, 0.1], "model__max_leaf_nodes": [7, 15, 31],
          "model__max_iter": [200, 400], "model__l2_regularization": [0.0, 1.0]},
-        X_train, y_train)
+        X_train, y_train, cv, groups)
     hybrid, hybrid_p = fit_cv(
         Pipeline([("pre", preprocessor(NUMERIC + ["log_parts_sum"], True)), ("model", Ridge())]),
-        alphas, X_train_h, y_train)
+        alphas, X_train_h, y_train, cv, groups)
     if verbose:
         print(f"CV-picked params: ridge={ridge_p}, hgb={hgb_p}, hybrid={hybrid_p}\n")
     return {"ridge": ridge, "hgb": hgb, "hybrid": hybrid}, train_parts, consts

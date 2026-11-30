@@ -42,6 +42,7 @@ from sklearn.ensemble import HistGradientBoostingRegressor
 from sklearn.linear_model import Ridge
 from sklearn.pipeline import Pipeline
 
+from gpu_features import gpu_features
 from stats_utils import paired_tests
 from train_models import load_part, make_preprocessor
 
@@ -116,6 +117,10 @@ def build_part_input(pcs: pd.DataFrame, part: str, spec, ref_date) -> pd.DataFra
         # Whole-PC listings have no eBay part-listing format; leave NaN so the
         # trained imputer fills it with the most-frequent training category.
         cols["format"] = np.nan
+        # Vendor / generation / release year / VRAM parsed from the GPU name (gpu_features.py). Only
+        # models that list these columns use them; others pick their own columns by name and ignore them.
+        for col, values in gpu_features(pcs["GPU"]).items():
+            cols[col] = values
     elif part == "ram":
         cols["total_gb"] = pcs["RAM_GB"]
         cols["sticks"] = np.nan  # unknown from whole-PC listing; imputer fills with training median
@@ -129,7 +134,8 @@ def build_part_input(pcs: pd.DataFrame, part: str, spec, ref_date) -> pd.DataFra
         cols["pcie_gen"] = np.nan
         cols["form_factor"] = np.nan
     df = pd.DataFrame(cols, index=pcs.index)
-    return df[spec["numeric"] + spec["categorical"]]
+    extra = [c for c in df.columns if c.startswith("gpu_")]
+    return df[spec["numeric"] + spec["categorical"] + extra]
 
 
 def predict_parts(pcs: pd.DataFrame, models) -> pd.DataFrame:
@@ -138,8 +144,15 @@ def predict_parts(pcs: pd.DataFrame, models) -> pd.DataFrame:
         X = build_part_input(pcs, part, spec, ref_date)
         pred = model.predict(X)
         preds[part] = np.exp(pred) if use_log else pred
+    # Prices hard drives at zero: the storage model only knows SSDs and overprices HDDs several times
+    # over, while a used HDD adds little to a PC's price
+    preds.loc[is_hdd(pcs), "ssd"] = 0.0
     preds["parts_sum"] = preds[["cpu", "gpu", "ram", "ssd"]].sum(axis=1)
     return preds
+
+
+def is_hdd(pcs: pd.DataFrame) -> pd.Series:
+    return pcs["Storage_Type"].astype(str).str.contains("hdd", case=False)
 
 
 def normalize_condition(cond: pd.Series) -> pd.Series:

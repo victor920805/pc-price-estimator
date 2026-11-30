@@ -4,8 +4,9 @@ internal score), and rebuild train/val splits.
 
 Sources:
   data/parts_all.csv                - original eBay data (15 CPU / 15 GPU / 5 RAM / 7 SSD models)
-  data_v2/parts_new.csv              - new eBay data (9 more CPU / 8 more GPU models, no overlap
-                                        with parts_all.csv; adds an extra `offer_accepted` column)
+  data_v2/parts_new*.csv             - newer eBay batches parsed by parse_ebay_html.py (parts_new.csv:
+                                        9 more CPU / 8 more GPU models, no overlap with parts_all.csv;
+                                        adds an extra `offer_accepted` column), all merged
   data_v2/jawa_train_passmark.csv   - Jawa whole-PC listings, now with REAL PassMark_CPU_Score /
   data_v2/jawa_val_passmark.csv       PassMark_GPU_Score columns (used only as a model->score
                                         lookup table, same role the Jawa score played before)
@@ -58,7 +59,7 @@ def norm_gpu_base(name: str) -> str:
 
 def merge_ebay_data() -> pd.DataFrame:
     old = pd.read_csv(DATA / "parts_all.csv")
-    new = pd.read_csv(DATA_V2 / "parts_new.csv")
+    new = pd.concat([pd.read_csv(p) for p in sorted(DATA_V2.glob("parts_new*.csv"))], ignore_index=True)
     old["offer_accepted"] = pd.NA  # column doesn't exist in old data
     merged = pd.concat([old, new], ignore_index=True)
     print(f"Merged eBay data: {len(old)} (old) + {len(new)} (new) = {len(merged)} rows")
