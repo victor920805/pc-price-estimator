@@ -1,6 +1,6 @@
 """
 Price new whole-PC listings with the finished pipeline -- the entry point for the official
-December eBay test set (~100 sold, used, US whole PCs).
+eBay test set (~100 used US whole PCs sold 2026-11-25 or later, after all training data).
 
 Usage:
     cd src

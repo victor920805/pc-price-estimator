@@ -22,7 +22,7 @@ data_v2/                 - expanded eBay data + real PassMark scores (current ve
                              own internal score
   jawa_val_passmark.csv      same, val split
 
-data/test_ebay/          - official December eBay test set goes here (not collected yet)
+data/test_ebay/          - official eBay test set goes here (PCs sold 2026-11-25 or later; not collected yet)
   ebay_test_pcs_TEMPLATE.csv  column template (1 example row -- delete it) incl. the required Sold_Date
 
 data/processed_v2/       - cleaned, feature-engineered train/val splits (built by src/build_train_val_v2.py)
@@ -70,7 +70,7 @@ cd src
 ../.venv/bin/python cv_eval.py              # grouped CV, parts + whole PC -> results/cv_part_models.csv, cv_whole_pc.csv
 python3 ../parse_ebay_pc_html.py ../data_v2/ebay_pcs_sold ../data/dev_ebay/ebay_dev_pcs.csv ../data/dev_ebay/ebay_dev_pcs_review.csv
 ../.venv/bin/python ebay_model.py           # eBay-calibrated model, CV on the eBay dev set -> results/ebay_dev_eval.csv
-# December: price the official eBay test set
+# Price the official eBay test set (PCs sold 2026-11-25 or later)
 ../.venv/bin/python predict_new_pcs.py ../data/test_ebay/ebay_test_pcs.csv   # -> results/test_predictions.csv
 ```
 
@@ -91,7 +91,8 @@ model uses sklearn's `HistGradientBoostingRegressor` instead; swap it in later i
   2. End-to-end validation of the whole-PC pipeline, filtered to `Status == 'sold'` only (`available`
      rows are seller asking prices, not real transactions, so they're excluded).
 - **Official eBay test set** (per the project proposal): ~100 real sold whole-PC listings, to be
-  collected separately in December once the model is finalized. **Not used anywhere in this repo
+  sold **2026-11-25 or later** (after every date in our training data), collected once the model is
+  frozen. **Not used anywhere in this repo
   yet** -- the Jawa-based evaluation below is an interim check, not the final test result.
 
 ## The coverage-gap problem, and the fix
@@ -210,10 +211,10 @@ boosting drops from 10.4% to 13.3% MAPE and its lead over parts sum shrinks to ~
 
 `parse_ebay_pc_html.py` turns saved eBay sold whole-PC search pages (`data_v2/ebay_pcs_sold/`, searches
 listed in `ebay_sold_urls.md`) into `data/dev_ebay/ebay_dev_pcs.csv`: 310 used PCs sold up to 2026-11-24
-whose title gives CPU, GPU, RAM and storage (101 of them from the generic "gaming pc" searches the December
+whose title gives CPU, GPU, RAM and storage (101 of them from the generic "gaming pc" searches the
 test set will use; the rest from prebuilt-brand searches). Listings it can't fully parse go to
-`ebay_dev_pcs_review.csv` with a link, for filling in by hand. The December test set stays separate
-(sold 2026-12-01 or later).
+`ebay_dev_pcs_review.csv` with a link, for filling in by hand. The test set stays separate
+(sold 2026-11-25 or later, so no PC overlaps the dev set or the part data, which ends 2026-11-22).
 
 **The Jawa-calibrated pipeline overprices eBay PCs badly**: median +29%, 42% MAPE. eBay PCs, prebuilts
 especially, sell for much less than the same parts would on Jawa, and the flat ~$285 secondary-parts
@@ -247,7 +248,7 @@ trained on Jawa plus every dev PC not in the input file.
    which matters a lot given how fast GPU/RAM prices move -- flagged explicitly in the proposal
    feedback) can't be computed for it and is hardcoded to 0 (i.e., "as recent as our newest eBay
    data") when evaluating against Jawa. This is a real blind spot in the Jawa-based evaluation above.
-   **Action item for the team**: when collecting the official ~100-PC eBay test set in December,
+   **Action item for the team**: when collecting the official ~100-PC eBay test set (sold 2026-11-25 or later),
    record the sale date for each listing (`Sold_Date` column in `data/test_ebay/ebay_test_pcs_TEMPLATE.csv`,
    which `predict_new_pcs.py` uses). Sales newer than our newest eBay part data are clipped to 0 days,
    since the model can't extrapolate price trends into the future.

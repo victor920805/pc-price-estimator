@@ -37,7 +37,7 @@ Picked from the Jawa residual analysis: these models are missing from the eBay p
 account for the most whole-PC pricing error. "Jawa PCs" = sold Jawa PCs using that part; "now" =
 current mean signed error on those PCs (+ = we overprice). Do all P1 first; P2 if time allows.
 The old Intel CPUs (i7-7700, i7-8700) extend the score range downward for Dell/HP-style prebuilts,
-which should be common in the December eBay test set.
+which should be common in the eBay test set.
 
 Save pages into a fresh folder (e.g. `data/raw_html_batch2/<part>/`) and parse into a separate file,
 so batch 1 isn't overwritten:
@@ -89,10 +89,11 @@ cd src && ../.venv/bin/python build_train_val_v2.py   # merges every data_v2/par
 
 About 50 used gaming PCs sold on eBay, to check whether the Jawa-trained models (stacked
 models especially) still work on eBay prices, and to calibrate the prebuilt discount. Kept apart from
-the December test set by sale date:
+the test set by sale date:
 
-- **Dev set**: sold **on or before 2026-11-30**, saved to `data/dev_ebay/ebay_dev_pcs.csv`
-- **December test set**: sold **2026-12-01 or later**, saved to `data/test_ebay/ebay_test_pcs.csv`, used once
+- **Dev set**: sold **on or before 2026-11-24** (frozen; nothing newer gets added), saved to `data/dev_ebay/ebay_dev_pcs.csv`
+- **Test set**: sold **2026-11-25 or later**, saved to `data/test_ebay/ebay_test_pcs.csv`, used once.
+  Skip any listing whose `Link` is already in `ebay_dev_pcs.csv` or `ebay_dev_pcs_review.csv`
 
 Use the same generic searches and skip rules for both, so the dev set looks like the test set. The
 prebuilt-brand searches below are **dev set only** (to get enough prebuilts to calibrate on); the test
