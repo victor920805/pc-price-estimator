@@ -25,7 +25,7 @@ from estimate_whole_pc import load_jawa_sold, predict_parts
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "docs" / "model.json"
 LOOKUP = ROOT / "data" / "processed_v2" / "score_lookup.csv"
-TEST_SUMMARY = ROOT / "results" / "test_predictions_summary.csv"
+TEST_SUMMARY = ROOT / "results" / "test_predictions_complete_summary.csv"  # 127-PC full-spec test set
 TOL = 1e-9
 
 BASE_PC = dict(CPU="x", GPU="x", RAM_GB=16.0, RAM_Type="DDR4", Storage_GB=1000.0, Storage_Type="NVMe SSD",
