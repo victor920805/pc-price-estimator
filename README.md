@@ -261,6 +261,27 @@ points (paired Wilcoxon p = 0.0006). It scores about the same on title-complete 
 specs filled from the listing (20.4%). Unlike on the dev set (median bias +1%), it now underprices the typical
 PC by about 10%, so prices may have risen since the training data or the test mix differs.
 
+### Test set with full specs (`results/test_predictions_complete_summary.csv`)
+
+`data/test_ebay/ebay_test_pcs_complete.csv`: **127 PCs sold 2026-11-25 to 2026-12-03 with every spec known, RAM
+type included**, rebuilt from all 7 searches (`data_v2/ebay_pcs_test4/`) with missing specs read from each
+listing's item specifics. Sellers state the RAM type for only 44 of them (eBay's item specifics almost never
+do), so for 83 it comes from the CPU's socket (`ram_type_source`): AM4 and Intel 6th-11th gen take DDR4, AM5
+and Core Ultra take DDR5. That rule matched all 44 seller-stated types; Intel 12th-14th gen PCs without a
+stated type are left out, since their boards come in both.
+
+| Method | MAPE | Median APE | Within 20% | Within 10% |
+|---|---|---|---|---|
+| **eBay-calibrated pooled Ridge** | **19.0%** (95% bootstrap CI 15.8-22.3%) | 13.6% | 68% | 34% |
+| Direct gradient boosting (Jawa) | 29.0% | 19.2% | 52% | 26% |
+| Direct Ridge (Jawa) | 29.7% | 22.6% | 45% | 28% |
+| Hybrid (Ridge on parts sum + specs) | 29.9% | 21.4% | 48% | 25% |
+| Parts sum + per-condition constant | 34.6% | 24.2% | 40% | 20% |
+
+The eBay-calibrated model beats the next best by 10.1 points (paired Wilcoxon p = 3e-6), and scores about the
+same with seller-stated (17.8%) and socket-derived (19.5%) RAM types. Knowing the RAM type helps: on the 65
+PCs that had no RAM type in the 109-PC test, its error drops from 20.5% to 19.2%.
+
 ## Known limitations / open issues
 
 1. ~~PC condition is ignored~~ **Addressed**: the secondary-parts constant is now learned per Jawa condition
