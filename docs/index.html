@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Used Gaming PC Price Estimator</title>
+<meta name="description" content="Enter a gaming PC's CPU, GPU, RAM and storage to get a suggested used price, from a model trained on eBay sales.">
+<style>
+  :root {
+    --bg: #f6f7f9; --card: #ffffff; --text: #1b1f24; --muted: #5d6672; --line: #dde1e6;
+    --accent: #2f6fdb; --accent-soft: #e8f0fd; --good: #1f7a4d; --warn: #a35a00; --bar: #9db9ec;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #111418; --card: #1a1e24; --text: #e7eaee; --muted: #9aa4b1; --line: #2c323a;
+      --accent: #6c9cf0; --accent-soft: #1f2a3d; --good: #5cc28f; --warn: #e0a050; --bar: #3d5b8f;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 980px; margin: 0 auto; padding: 32px 16px 48px; }
+  h1 { font-size: 1.7rem; margin: 0 0 4px; }
+  .lede { color: var(--muted); margin: 0 0 24px; }
+  .grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 20px; align-items: start; }
+  @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px; }
+  .presets { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+  .presets span { color: var(--muted); font-size: .9rem; align-self: center; }
+  button.preset { border: 1px solid var(--line); background: var(--bg); color: var(--text); border-radius: 999px;
+    padding: 4px 12px; font: inherit; font-size: .9rem; cursor: pointer; }
+  button.preset:hover { border-color: var(--accent); }
+  fieldset { border: 0; padding: 0; margin: 0 0 16px; }
+  legend { font-weight: 600; margin-bottom: 6px; padding: 0; }
+  .row { display: grid; grid-template-columns: 1fr 130px; gap: 8px; }
+  label.small { display: block; font-size: .8rem; color: var(--muted); margin-bottom: 2px; }
+  input, select { width: 100%; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px;
+    background: var(--bg); color: var(--text); font: inherit; }
+  input:focus, select:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .hint { font-size: .82rem; color: var(--muted); min-height: 1.2em; margin-top: 4px; }
+  .hint.warn { color: var(--warn); }
+  .check { display: flex; gap: 10px; align-items: flex-start; }
+  .check input { width: auto; margin-top: 4px; }
+  .price { font-size: 2.8rem; font-weight: 700; letter-spacing: -.02em; margin: 4px 0; }
+  .range { color: var(--muted); margin-bottom: 16px; }
+  .range b { color: var(--text); }
+  .empty { color: var(--muted); }
+  table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+  td { padding: 6px 0; border-bottom: 1px solid var(--line); vertical-align: middle; }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; padding-left: 8px; }
+  td.barcell { width: 40%; padding-left: 10px; }
+  .bar { height: 8px; border-radius: 4px; background: var(--bar); }
+  tr.total td { font-weight: 600; border-bottom: 0; }
+  .note { font-size: .85rem; color: var(--muted); margin-top: 12px; }
+  .badge { display: inline-block; background: var(--accent-soft); color: var(--accent); border-radius: 6px;
+    padding: 2px 8px; font-size: .8rem; font-weight: 600; }
+  footer { margin-top: 28px; font-size: .85rem; color: var(--muted); }
+  footer a { color: var(--accent); }
+  h2 { font-size: 1rem; margin: 20px 0 8px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Used Gaming PC Price Estimator</h1>
+  <p class="lede">Enter a PC's configuration to get a suggested price for selling or buying it used on eBay.</p>
+
+  <div class="grid">
+    <form class="card" id="form" autocomplete="off" onsubmit="return false">
+      <div class="presets"><span>Try:</span>
+        <button type="button" class="preset" data-preset="budget">Budget 1080p</button>
+        <button type="button" class="preset" data-preset="mid">Mid-range</button>
+        <button type="button" class="preset" data-preset="high">High-end</button>
+      </div>
+
+      <fieldset>
+        <legend>CPU</legend>
+        <div class="row">
+          <div><label class="small" for="cpu">Model</label>
+            <input id="cpu" list="cpu-list" placeholder="e.g. Ryzen 7 5800X3D"></div>
+          <div><label class="small" for="cpuScore">PassMark score</label>
+            <input id="cpuScore" type="number" min="500" step="1" inputmode="numeric"></div>
+        </div>
+        <div class="hint" id="cpuHint"></div>
+      </fieldset>
+
+      <fieldset>
+        <legend>GPU</legend>
+        <div class="row">
+          <div><label class="small" for="gpu">Model</label>
+            <input id="gpu" list="gpu-list" placeholder="e.g. RTX 4070"></div>
+          <div><label class="small" for="gpuScore">PassMark score</label>
+            <input id="gpuScore" type="number" min="500" step="1" inputmode="numeric"></div>
+        </div>
+        <div class="hint" id="gpuHint"></div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Memory</legend>
+        <div class="row">
+          <div><label class="small" for="ramGB">Size (GB)</label>
+            <select id="ramGB"></select></div>
+          <div><label class="small" for="ramType">Type</label>
+            <select id="ramType"></select></div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Storage (main drive)</legend>
+        <div class="row">
+          <div><label class="small" for="storageGB">Size (GB)</label>
+            <input id="storageGB" type="number" min="16" step="1" list="storage-sizes" inputmode="numeric"></div>
+          <div><label class="small" for="storageType">Type</label>
+            <select id="storageType"></select></div>
+        </div>
+        <div class="hint">1 TB = 1000 GB. If it has an SSD and an HDD, enter the SSD.</div>
+      </fieldset>
+
+      <fieldset>
+        <div class="check"><input id="prebuilt" type="checkbox">
+          <label for="prebuilt">Prebuilt from a major brand<br><span class="hint">Dell / Alienware, HP Omen, Lenovo Legion,
+            CyberPowerPC, iBuyPower, Skytech, NZXT, Acer Predator, ASUS ROG</span></label></div>
+      </fieldset>
+
+      <datalist id="cpu-list"></datalist>
+      <datalist id="gpu-list"></datalist>
+      <datalist id="storage-sizes"></datalist>
+    </form>
+
+    <section class="card" aria-live="polite">
+      <span class="badge">Suggested used price</span>
+      <div id="result"><p class="empty">Loading model…</p></div>
+    </section>
+  </div>
+
+  <footer>
+    <h2>How it works</h2>
+    <p>Each part is priced from eBay sold listings of used parts, then a Ridge regression calibrated on
+      real used whole-PC sales on eBay and Jawa.gg turns those part prices into a PC price. On <span id="testN">109</span>
+      used gaming PCs sold on eBay after the training data, the typical error was <span id="testMape">19.8</span>% and two out
+      of three PCs sold within 20% of the estimate. Case, power supply, motherboard, cooling and seller reputation
+      aren't modeled, so treat the result as a starting point. Prices exclude shipping.</p>
+    <p>CS 441 final project · model exported <span id="exported"></span> ·
+      <a href="https://github.com/victor920805/pc-price-estimator">source on GitHub</a></p>
+  </footer>
+</main>
+
+<script type="module">
+import { estimate, findModel, RAM_TYPES, STORAGE_TYPES } from "./estimator.js";
+
+const $ = (id) => document.getElementById(id);
+const usd = (v) => "$" + Math.round(v).toLocaleString("en-US");
+const RAM_SIZES = [4, 8, 12, 16, 24, 32, 48, 64, 96, 128];
+const STORAGE_SIZES = [128, 240, 256, 480, 500, 512, 1000, 2000, 4000];
+const STORAGE_LABELS = { "NVMe SSD": "NVMe SSD", "SATA SSD": "SATA SSD", "SSD": "SSD (type unknown)", "HDD": "Hard drive (HDD)" };
+const PRESETS = {
+  budget: { cpu: "Ryzen 5 5600", gpu: "GeForce RTX 3060", ramGB: 16, ramType: "DDR4", storageGB: 500, storageType: "NVMe SSD", prebuilt: false },
+  mid: { cpu: "Ryzen 7 7800X3D", gpu: "GeForce RTX 4070 Super", ramGB: 32, ramType: "DDR5", storageGB: 1000, storageType: "NVMe SSD", prebuilt: false },
+  high: { cpu: "Core i9-14900K", gpu: "GeForce RTX 4090", ramGB: 64, ramType: "DDR5", storageGB: 2000, storageType: "NVMe SSD", prebuilt: false },
+};
+
+let model;
+const option = (value, label = value) => Object.assign(document.createElement("option"), { value, textContent: label });
+
+function fillControls() {
+  for (const [part, list] of [["cpu", model.models.cpu], ["gpu", model.models.gpu]]) {
+    $(`${part}-list`).replaceChildren(...list.map((m) => option(m.name)));
+  }
+  $("ramGB").replaceChildren(...RAM_SIZES.map((v) => option(v)));
+  $("ramType").replaceChildren(...RAM_TYPES.map((v) => option(v, v === "unknown" ? "Not sure" : v)));
+  $("storageType").replaceChildren(...STORAGE_TYPES.map((v) => option(v, STORAGE_LABELS[v])));
+  $("storage-sizes").replaceChildren(...STORAGE_SIZES.map((v) => option(v)));
+  $("exported").textContent = model.exported;
+  $("testN").textContent = model.test.n;
+  $("testMape").textContent = model.test.mape_pct.toFixed(1);
+}
+
+// Fills the PassMark score from the model name; a hand-typed score sticks until the name changes
+function syncScore(part) {
+  const name = $(part).value;
+  const hit = findModel(model.models[part], name);
+  const hint = $(`${part}Hint`);
+  if (hit) {
+    $(`${part}Score`).value = Math.round(hit.score);
+    hint.textContent = `Matched ${hit.name} · PassMark ${Math.round(hit.score).toLocaleString("en-US")}`;
+    hint.classList.remove("warn");
+  } else {
+    $(`${part}Score`).value = "";
+    hint.textContent = name.trim() ? "Not in our list. Pick a suggestion, or enter its PassMark score from passmark.com." : "";
+    hint.classList.toggle("warn", !!name.trim());
+  }
+}
+
+function readPC() {
+  const num = (id) => parseFloat($(id).value);
+  return { cpuScore: num("cpuScore"), gpuScore: num("gpuScore"), ramGB: num("ramGB"), ramType: $("ramType").value,
+    storageGB: num("storageGB"), storageType: $("storageType").value, prebuilt: $("prebuilt").checked };
+}
+
+function render() {
+  const pc = readPC();
+  const missing = [];
+  if (!(pc.cpuScore >= 500)) missing.push("a CPU");
+  if (!(pc.gpuScore >= 500)) missing.push("a GPU");
+  if (!(pc.storageGB >= 16)) missing.push("a storage size");
+  if (missing.length) {
+    $("result").innerHTML = `<p class="empty">Choose ${missing.join(", ")} to see a price.</p>`;
+    return;
+  }
+  const r = estimate(model, pc);
+  const rows = [["CPU", r.parts.cpu], ["GPU", r.parts.gpu], ["Memory", r.parts.ram],
+    ["Storage", r.parts.storage]];
+  const max = Math.max(...rows.map(([, v]) => v), 1);
+  $("result").innerHTML = `
+    <div class="price">${usd(r.price)}</div>
+    <div class="range">Likely range <b>${usd(r.price * 0.85)} – ${usd(r.price * 1.15)}</b><br>
+      Half of test PCs sold within ±15% of the estimate.</div>
+    <table>
+      ${rows.map(([n, v]) => `<tr><td>${n}</td><td class="barcell"><div class="bar" style="width:${(v / max) * 100}%"></div></td>
+        <td class="num">${usd(v)}</td></tr>`).join("")}
+      <tr class="total"><td>Parts bought separately</td><td></td><td class="num">${usd(r.partsSum)}</td></tr>
+    </table>
+    <p class="note">Part values are what each part alone sells for used on eBay.${pc.storageType === "HDD" ?
+      " Hard drives add little to a used PC's price, so they're counted as $0." : ""}
+      A whole PC usually sells for ${r.price >= r.partsSum ? "more than its parts, since it includes the case, power supply and motherboard" :
+      "less than its parts would fetch one by one"}.</p>`;
+}
+
+function applyPreset(p) {
+  $("cpu").value = p.cpu; $("gpu").value = p.gpu; syncScore("cpu"); syncScore("gpu");
+  $("ramGB").value = p.ramGB; $("ramType").value = p.ramType;
+  $("storageGB").value = p.storageGB; $("storageType").value = p.storageType; $("prebuilt").checked = p.prebuilt;
+  render();
+}
+
+try {
+  model = await (await fetch("model.json")).json();
+} catch (e) {
+  $("result").innerHTML = '<p class="empty">Couldn\'t load the model. Please reload the page.</p>';
+  throw e;
+}
+fillControls();
+for (const part of ["cpu", "gpu"]) $(part).addEventListener("input", () => { syncScore(part); render(); });
+$("form").addEventListener("input", (e) => { if (!["cpu", "gpu"].includes(e.target.id)) render(); });
+$("form").addEventListener("change", render);
+document.querySelectorAll("button.preset").forEach((b) => b.addEventListener("click", () => applyPreset(PRESETS[b.dataset.preset])));
+applyPreset(PRESETS.mid);
+</script>
+</body>
+</html>

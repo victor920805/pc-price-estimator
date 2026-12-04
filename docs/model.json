@@ -1,0 +1,1249 @@
+{
+ "exported": "2026-12-03",
+ "parts": {
+  "cpu": {
+   "a": -6.861406184176922,
+   "b": 1.1594675506254195,
+   "x": "log_score"
+  },
+  "gpu": {
+   "a": 3.2441377803703304,
+   "b": 0.00011815779473878424,
+   "x": "score"
+  },
+  "ram": {
+   "a": {
+    "DDR3": 1.572257016319141,
+    "DDR4": 1.053019183684892,
+    "DDR5": 2.036842264772511,
+    "unknown": 1.053019183684892
+   },
+   "b": 1.1214358817993044,
+   "x": "log_gb"
+  },
+  "ssd": {
+   "a": {
+    "NVMe SSD": -2.5060945602678117,
+    "SATA SSD": -2.681255222811893,
+    "SSD": -2.5060945602678117
+   },
+   "b": 1.0406094169707698,
+   "x": "log_gb"
+  },
+  "floor": 5.0,
+  "parts_sum_floor": 50.0
+ },
+ "pooled": {
+  "features": [
+   "log_cpu",
+   "log_gpu",
+   "log_ram",
+   "log_ssd",
+   "prebuilt",
+   "hdd",
+   "ebay",
+   "ebay_x_log_parts_sum"
+  ],
+  "mean": [
+   4.837205339780538,
+   5.791797839411172,
+   4.911460183724541,
+   4.581808107808125,
+   0.14457831325301204,
+   0.016976998904709748,
+   0.16976998904709747,
+   1.090348798942045
+  ],
+  "scale": [
+   0.539742077597784,
+   0.7973858984696491,
+   0.7376444786982903,
+   0.692794881095794,
+   0.35167516914039576,
+   0.12918506265392773,
+   0.3754306059261097,
+   2.4296880398532887
+  ],
+  "coef": [
+   0.13960039852157863,
+   0.28519549435226793,
+   0.08705370189608522,
+   0.05717909765787832,
+   -0.01706805556486794,
+   0.01043472696002761,
+   -0.2363350441616548,
+   0.1546711645021134
+  ],
+  "intercept": 6.91683763219977
+ },
+ "models": {
+  "cpu": [
+   {
+    "name": "Core Ultra 5 225",
+    "score": 30374.0
+   },
+   {
+    "name": "Core Ultra 5 225F",
+    "score": 30918.0
+   },
+   {
+    "name": "Core Ultra 5 235T",
+    "score": 30772.0
+   },
+   {
+    "name": "Core Ultra 5 250K Plus",
+    "score": 51490.0
+   },
+   {
+    "name": "Core Ultra 5 250KF Plus",
+    "score": 50833.0
+   },
+   {
+    "name": "Core Ultra 7 265F",
+    "score": 49557.0
+   },
+   {
+    "name": "Core Ultra 7 265K",
+    "score": 58564.0
+   },
+   {
+    "name": "Core Ultra 7 265KF",
+    "score": 58429.0
+   },
+   {
+    "name": "Core Ultra 7 270K Plus",
+    "score": 68492.0
+   },
+   {
+    "name": "Core Ultra 9 285",
+    "score": 57870.0
+   },
+   {
+    "name": "Core Ultra 9 285K",
+    "score": 67226.0
+   },
+   {
+    "name": "Core i3-10100",
+    "score": 8476.0
+   },
+   {
+    "name": "Core i3-10105",
+    "score": 8282.0
+   },
+   {
+    "name": "Core i3-10105F",
+    "score": 8860.0
+   },
+   {
+    "name": "Core i3-12100",
+    "score": 12547.0
+   },
+   {
+    "name": "Core i3-12100F",
+    "score": 13949.0
+   },
+   {
+    "name": "Core i3-13100F",
+    "score": 14650.0
+   },
+   {
+    "name": "Core i3-13100T",
+    "score": 12746.0
+   },
+   {
+    "name": "Core i3-14100F",
+    "score": 15401.0
+   },
+   {
+    "name": "Core i3-9100",
+    "score": 6631.0
+   },
+   {
+    "name": "Core i3-9100F",
+    "score": 6701.0
+   },
+   {
+    "name": "Core i3-9300",
+    "score": 7070.0
+   },
+   {
+    "name": "Core i5-10400",
+    "score": 11954.0
+   },
+   {
+    "name": "Core i5-10400F",
+    "score": 12092.0
+   },
+   {
+    "name": "Core i5-10500",
+    "score": 12864.0
+   },
+   {
+    "name": "Core i5-10600K",
+    "score": 14236.0
+   },
+   {
+    "name": "Core i5-11400",
+    "score": 16602.0
+   },
+   {
+    "name": "Core i5-11400F",
+    "score": 16863.0
+   },
+   {
+    "name": "Core i5-11500",
+    "score": 17049.0
+   },
+   {
+    "name": "Core i5-11600",
+    "score": 17956.0
+   },
+   {
+    "name": "Core i5-11600KF",
+    "score": 19376.0
+   },
+   {
+    "name": "Core i5-12400",
+    "score": 18838.0
+   },
+   {
+    "name": "Core i5-12400F",
+    "score": 19516.0
+   },
+   {
+    "name": "Core i5-12400T",
+    "score": 15599.0
+   },
+   {
+    "name": "Core i5-12490F",
+    "score": 20305.0
+   },
+   {
+    "name": "Core i5-12500",
+    "score": 19680.0
+   },
+   {
+    "name": "Core i5-12500T",
+    "score": 16307.0
+   },
+   {
+    "name": "Core i5-12600",
+    "score": 21270.0
+   },
+   {
+    "name": "Core i5-12600K",
+    "score": 27502.0
+   },
+   {
+    "name": "Core i5-12600KF",
+    "score": 27496.0
+   },
+   {
+    "name": "Core i5-13400",
+    "score": 23898.0
+   },
+   {
+    "name": "Core i5-13400F",
+    "score": 24870.0
+   },
+   {
+    "name": "Core i5-13500T",
+    "score": 22403.0
+   },
+   {
+    "name": "Core i5-13600K",
+    "score": 37426.0
+   },
+   {
+    "name": "Core i5-13600KF",
+    "score": 37288.0
+   },
+   {
+    "name": "Core i5-14400",
+    "score": 24944.0
+   },
+   {
+    "name": "Core i5-14400F",
+    "score": 25384.0
+   },
+   {
+    "name": "Core i5-14600K",
+    "score": 38335.0
+   },
+   {
+    "name": "Core i5-14600KF",
+    "score": 38215.0
+   },
+   {
+    "name": "Core i5-7400",
+    "score": 5482.0
+   },
+   {
+    "name": "Core i5-7400T",
+    "score": 4674.0
+   },
+   {
+    "name": "Core i5-7500",
+    "score": 6044.0
+   },
+   {
+    "name": "Core i5-7600",
+    "score": 6585.0
+   },
+   {
+    "name": "Core i5-7600K",
+    "score": 6815.0
+   },
+   {
+    "name": "Core i5-8400",
+    "score": 9235.0
+   },
+   {
+    "name": "Core i5-8400T",
+    "score": 7396.0
+   },
+   {
+    "name": "Core i5-8500",
+    "score": 9499.0
+   },
+   {
+    "name": "Core i5-8600",
+    "score": 9992.0
+   },
+   {
+    "name": "Core i5-8600K",
+    "score": 10132.0
+   },
+   {
+    "name": "Core i5-9400",
+    "score": 9350.0
+   },
+   {
+    "name": "Core i5-9400F",
+    "score": 9463.0
+   },
+   {
+    "name": "Core i5-9500T",
+    "score": 8012.0
+   },
+   {
+    "name": "Core i5-9600",
+    "score": 10329.0
+   },
+   {
+    "name": "Core i5-9600K",
+    "score": 10653.0
+   },
+   {
+    "name": "Core i7-10700",
+    "score": 15962.0
+   },
+   {
+    "name": "Core i7-10700F",
+    "score": 16079.0
+   },
+   {
+    "name": "Core i7-10700K",
+    "score": 18473.0
+   },
+   {
+    "name": "Core i7-10700KF",
+    "score": 18260.0
+   },
+   {
+    "name": "Core i7-11700",
+    "score": 20564.0
+   },
+   {
+    "name": "Core i7-11700F",
+    "score": 20748.0
+   },
+   {
+    "name": "Core i7-11700K",
+    "score": 24302.0
+   },
+   {
+    "name": "Core i7-11700KF",
+    "score": 23734.0
+   },
+   {
+    "name": "Core i7-12700",
+    "score": 29729.0
+   },
+   {
+    "name": "Core i7-12700F",
+    "score": 30133.0
+   },
+   {
+    "name": "Core i7-12700K",
+    "score": 34223.0
+   },
+   {
+    "name": "Core i7-12700KF",
+    "score": 33871.0
+   },
+   {
+    "name": "Core i7-13700",
+    "score": 35797.0
+   },
+   {
+    "name": "Core i7-13700F",
+    "score": 37694.0
+   },
+   {
+    "name": "Core i7-13700K",
+    "score": 45564.0
+   },
+   {
+    "name": "Core i7-13700KF",
+    "score": 45485.0
+   },
+   {
+    "name": "Core i7-14700",
+    "score": 40154.0
+   },
+   {
+    "name": "Core i7-14700F",
+    "score": 41232.0
+   },
+   {
+    "name": "Core i7-14700K",
+    "score": 51885.0
+   },
+   {
+    "name": "Core i7-14700KF",
+    "score": 51888.0
+   },
+   {
+    "name": "Core i7-6800K",
+    "score": 10691.0
+   },
+   {
+    "name": "Core i7-6850K",
+    "score": 11398.0
+   },
+   {
+    "name": "Core i7-7700",
+    "score": 8635.0
+   },
+   {
+    "name": "Core i7-7700K",
+    "score": 9632.0
+   },
+   {
+    "name": "Core i7-7700T",
+    "score": 7545.0
+   },
+   {
+    "name": "Core i7-7800X",
+    "score": 12997.0
+   },
+   {
+    "name": "Core i7-7820X",
+    "score": 17179.0
+   },
+   {
+    "name": "Core i7-8700",
+    "score": 12731.0
+   },
+   {
+    "name": "Core i7-8700K",
+    "score": 13553.0
+   },
+   {
+    "name": "Core i7-9700",
+    "score": 13166.0
+   },
+   {
+    "name": "Core i7-9700F",
+    "score": 13127.0
+   },
+   {
+    "name": "Core i7-9700K",
+    "score": 14397.0
+   },
+   {
+    "name": "Core i7-9700KF",
+    "score": 14256.0
+   },
+   {
+    "name": "Core i7-9700T",
+    "score": 10581.0
+   },
+   {
+    "name": "Core i9-10850K",
+    "score": 21850.0
+   },
+   {
+    "name": "Core i9-10900K",
+    "score": 22206.0
+   },
+   {
+    "name": "Core i9-10900KF",
+    "score": 22125.0
+   },
+   {
+    "name": "Core i9-11900K",
+    "score": 24883.0
+   },
+   {
+    "name": "Core i9-11900KF",
+    "score": 24504.0
+   },
+   {
+    "name": "Core i9-12900",
+    "score": 33588.0
+   },
+   {
+    "name": "Core i9-12900K",
+    "score": 41087.0
+   },
+   {
+    "name": "Core i9-12900KF",
+    "score": 40411.0
+   },
+   {
+    "name": "Core i9-12900KS",
+    "score": 43374.0
+   },
+   {
+    "name": "Core i9-13900F",
+    "score": 48037.0
+   },
+   {
+    "name": "Core i9-13900K",
+    "score": 58022.0
+   },
+   {
+    "name": "Core i9-13900KF",
+    "score": 57387.0
+   },
+   {
+    "name": "Core i9-14900F",
+    "score": 46449.0
+   },
+   {
+    "name": "Core i9-14900K",
+    "score": 58143.0
+   },
+   {
+    "name": "Core i9-14900KF",
+    "score": 58037.0
+   },
+   {
+    "name": "Core i9-9900",
+    "score": 16306.0
+   },
+   {
+    "name": "Core i9-9900K",
+    "score": 18015.0
+   },
+   {
+    "name": "Core i9-9900X",
+    "score": 21553.0
+   },
+   {
+    "name": "Ryzen 3 2200G",
+    "score": 6698.0
+   },
+   {
+    "name": "Ryzen 3 3100",
+    "score": 11504.0
+   },
+   {
+    "name": "Ryzen 3 3200G",
+    "score": 6969.0
+   },
+   {
+    "name": "Ryzen 3 4100",
+    "score": 11032.0
+   },
+   {
+    "name": "Ryzen 5 1400",
+    "score": 7748.0
+   },
+   {
+    "name": "Ryzen 5 1500X",
+    "score": 9064.0
+   },
+   {
+    "name": "Ryzen 5 1600",
+    "score": 12239.0
+   },
+   {
+    "name": "Ryzen 5 1600AF",
+    "score": 12239.0
+   },
+   {
+    "name": "Ryzen 5 1600X",
+    "score": 12985.0
+   },
+   {
+    "name": "Ryzen 5 2400G",
+    "score": 8706.0
+   },
+   {
+    "name": "Ryzen 5 2600",
+    "score": 13117.0
+   },
+   {
+    "name": "Ryzen 5 2600X",
+    "score": 13856.0
+   },
+   {
+    "name": "Ryzen 5 3400G",
+    "score": 9145.0
+   },
+   {
+    "name": "Ryzen 5 3500",
+    "score": 12742.0
+   },
+   {
+    "name": "Ryzen 5 3500X",
+    "score": 13161.0
+   },
+   {
+    "name": "Ryzen 5 3600",
+    "score": 17643.0
+   },
+   {
+    "name": "Ryzen 5 3600X",
+    "score": 18108.0
+   },
+   {
+    "name": "Ryzen 5 3600XT",
+    "score": 18500.0
+   },
+   {
+    "name": "Ryzen 5 4500",
+    "score": 15915.0
+   },
+   {
+    "name": "Ryzen 5 5500",
+    "score": 19246.0
+   },
+   {
+    "name": "Ryzen 5 5500X3D",
+    "score": 20267.0
+   },
+   {
+    "name": "Ryzen 5 5600",
+    "score": 21489.0
+   },
+   {
+    "name": "Ryzen 5 5600G",
+    "score": 19613.0
+   },
+   {
+    "name": "Ryzen 5 5600GT",
+    "score": 20074.0
+   },
+   {
+    "name": "Ryzen 5 5600T",
+    "score": 21824.0
+   },
+   {
+    "name": "Ryzen 5 5600X",
+    "score": 21820.0
+   },
+   {
+    "name": "Ryzen 5 5600X3D",
+    "score": 21959.0
+   },
+   {
+    "name": "Ryzen 5 5600XT",
+    "score": 22258.0
+   },
+   {
+    "name": "Ryzen 5 7400F",
+    "score": 25643.0
+   },
+   {
+    "name": "Ryzen 5 7500F",
+    "score": 26487.0
+   },
+   {
+    "name": "Ryzen 5 7500X3D",
+    "score": 25020.0
+   },
+   {
+    "name": "Ryzen 5 7600",
+    "score": 26961.0
+   },
+   {
+    "name": "Ryzen 5 7600X",
+    "score": 28253.0
+   },
+   {
+    "name": "Ryzen 5 7600X3D",
+    "score": 25845.0
+   },
+   {
+    "name": "Ryzen 5 8400F",
+    "score": 24353.0
+   },
+   {
+    "name": "Ryzen 5 8500G",
+    "score": 21343.0
+   },
+   {
+    "name": "Ryzen 5 8600G",
+    "score": 25165.0
+   },
+   {
+    "name": "Ryzen 5 9600X",
+    "score": 30004.0
+   },
+   {
+    "name": "Ryzen 7 1700",
+    "score": 14726.0
+   },
+   {
+    "name": "Ryzen 7 1700X",
+    "score": 15578.0
+   },
+   {
+    "name": "Ryzen 7 1800X",
+    "score": 16265.0
+   },
+   {
+    "name": "Ryzen 7 2700",
+    "score": 15576.0
+   },
+   {
+    "name": "Ryzen 7 2700X",
+    "score": 17407.0
+   },
+   {
+    "name": "Ryzen 7 3700X",
+    "score": 22373.0
+   },
+   {
+    "name": "Ryzen 7 3800X",
+    "score": 22942.0
+   },
+   {
+    "name": "Ryzen 7 5700",
+    "score": 24188.0
+   },
+   {
+    "name": "Ryzen 7 5700G",
+    "score": 24203.0
+   },
+   {
+    "name": "Ryzen 7 5700X",
+    "score": 26536.0
+   },
+   {
+    "name": "Ryzen 7 5700X3D",
+    "score": 26307.0
+   },
+   {
+    "name": "Ryzen 7 5800",
+    "score": 25626.0
+   },
+   {
+    "name": "Ryzen 7 5800X",
+    "score": 27649.0
+   },
+   {
+    "name": "Ryzen 7 5800X3D",
+    "score": 28291.0
+   },
+   {
+    "name": "Ryzen 7 5800XT",
+    "score": 28018.0
+   },
+   {
+    "name": "Ryzen 7 7700",
+    "score": 34307.0
+   },
+   {
+    "name": "Ryzen 7 7700X",
+    "score": 35470.0
+   },
+   {
+    "name": "Ryzen 7 7700X3D",
+    "score": 32742.0
+   },
+   {
+    "name": "Ryzen 7 7800X3D",
+    "score": 34280.0
+   },
+   {
+    "name": "Ryzen 7 8700F",
+    "score": 30819.0
+   },
+   {
+    "name": "Ryzen 7 9700X",
+    "score": 36911.0
+   },
+   {
+    "name": "Ryzen 7 9800X3D",
+    "score": 39911.0
+   },
+   {
+    "name": "Ryzen 7 9850X3D",
+    "score": 41308.0
+   },
+   {
+    "name": "Ryzen 9 3900X",
+    "score": 32463.0
+   },
+   {
+    "name": "Ryzen 9 3900XT",
+    "score": 32448.0
+   },
+   {
+    "name": "Ryzen 9 3950X",
+    "score": 38380.0
+   },
+   {
+    "name": "Ryzen 9 5900X",
+    "score": 38880.0
+   },
+   {
+    "name": "Ryzen 9 5950X",
+    "score": 45228.0
+   },
+   {
+    "name": "Ryzen 9 7900",
+    "score": 48007.0
+   },
+   {
+    "name": "Ryzen 9 7900X",
+    "score": 51205.0
+   },
+   {
+    "name": "Ryzen 9 7900X3D",
+    "score": 50197.0
+   },
+   {
+    "name": "Ryzen 9 7950X",
+    "score": 62116.0
+   },
+   {
+    "name": "Ryzen 9 7950X3D",
+    "score": 62303.0
+   },
+   {
+    "name": "Ryzen 9 9900X",
+    "score": 54274.0
+   },
+   {
+    "name": "Ryzen 9 9900X3D",
+    "score": 56038.0
+   },
+   {
+    "name": "Ryzen 9 9950X",
+    "score": 65677.0
+   },
+   {
+    "name": "Ryzen 9 9950X3D",
+    "score": 70108.0
+   },
+   {
+    "name": "Xeon E5-1630 v4",
+    "score": 7610.0
+   },
+   {
+    "name": "Xeon E5-1650",
+    "score": 8052.0
+   },
+   {
+    "name": "Xeon E5-1680",
+    "score": 9271.0
+   }
+  ],
+  "gpu": [
+   {
+    "name": "Arc A580",
+    "score": 12060.0
+   },
+   {
+    "name": "Arc A750",
+    "score": 12618.0
+   },
+   {
+    "name": "Arc A770 16GB",
+    "score": 13382.0
+   },
+   {
+    "name": "Arc B570",
+    "score": 14213.0
+   },
+   {
+    "name": "Arc B580",
+    "score": 16095.0
+   },
+   {
+    "name": "GeForce GT 1030",
+    "score": 2392.0
+   },
+   {
+    "name": "GeForce GTX 1050 Ti",
+    "score": 6368.0
+   },
+   {
+    "name": "GeForce GTX 1060 3GB",
+    "score": 10009.0
+   },
+   {
+    "name": "GeForce GTX 1060 6GB",
+    "score": 10009.0
+   },
+   {
+    "name": "GeForce GTX 1070",
+    "score": 13510.0
+   },
+   {
+    "name": "GeForce GTX 1070 Ti",
+    "score": 14679.0
+   },
+   {
+    "name": "GeForce GTX 1080",
+    "score": 15608.0
+   },
+   {
+    "name": "GeForce GTX 1080 Ti",
+    "score": 18597.0
+   },
+   {
+    "name": "GeForce GTX 1630",
+    "score": 4967.0
+   },
+   {
+    "name": "GeForce GTX 1650",
+    "score": 7861.0
+   },
+   {
+    "name": "GeForce GTX 1650 SUPER",
+    "score": 10188.0
+   },
+   {
+    "name": "GeForce GTX 1660",
+    "score": 11612.0
+   },
+   {
+    "name": "GeForce GTX 1660 SUPER",
+    "score": 12654.0
+   },
+   {
+    "name": "GeForce GTX 1660 Ti",
+    "score": 12539.0
+   },
+   {
+    "name": "GeForce GTX 950",
+    "score": 5353.0
+   },
+   {
+    "name": "GeForce RTX 2060",
+    "score": 15912.0
+   },
+   {
+    "name": "GeForce RTX 2060 12GB",
+    "score": 15912.0
+   },
+   {
+    "name": "GeForce RTX 2060 SUPER",
+    "score": 16449.0
+   },
+   {
+    "name": "GeForce RTX 2070",
+    "score": 16056.0
+   },
+   {
+    "name": "GeForce RTX 2070 SUPER",
+    "score": 18120.0
+   },
+   {
+    "name": "GeForce RTX 2080",
+    "score": 18561.0
+   },
+   {
+    "name": "GeForce RTX 2080 SUPER",
+    "score": 19386.0
+   },
+   {
+    "name": "GeForce RTX 2080 Ti",
+    "score": 21395.0
+   },
+   {
+    "name": "GeForce RTX 3050",
+    "score": 12450.0
+   },
+   {
+    "name": "GeForce RTX 3050 8GB",
+    "score": 12450.0
+   },
+   {
+    "name": "GeForce RTX 3060",
+    "score": 16871.0
+   },
+   {
+    "name": "GeForce RTX 3060 8GB",
+    "score": 16871.0
+   },
+   {
+    "name": "GeForce RTX 3060 Ti",
+    "score": 20205.0
+   },
+   {
+    "name": "GeForce RTX 3070",
+    "score": 22058.0
+   },
+   {
+    "name": "GeForce RTX 3070 Ti",
+    "score": 23153.0
+   },
+   {
+    "name": "GeForce RTX 3080",
+    "score": 26553.0
+   },
+   {
+    "name": "GeForce RTX 3080 12GB",
+    "score": 26553.0
+   },
+   {
+    "name": "GeForce RTX 3080 Ti",
+    "score": 26719.0
+   },
+   {
+    "name": "GeForce RTX 3090",
+    "score": 26456.0
+   },
+   {
+    "name": "GeForce RTX 4060",
+    "score": 19476.0
+   },
+   {
+    "name": "GeForce RTX 4060 Ti",
+    "score": 22596.0
+   },
+   {
+    "name": "GeForce RTX 4060 Ti 16GB",
+    "score": 22596.0
+   },
+   {
+    "name": "GeForce RTX 4070",
+    "score": 26851.0
+   },
+   {
+    "name": "GeForce RTX 4070 Super",
+    "score": 29938.0
+   },
+   {
+    "name": "GeForce RTX 4070 Ti",
+    "score": 31514.0
+   },
+   {
+    "name": "GeForce RTX 4070 Ti Super",
+    "score": 31848.0
+   },
+   {
+    "name": "GeForce RTX 4080",
+    "score": 34441.0
+   },
+   {
+    "name": "GeForce RTX 4080 Super",
+    "score": 34213.0
+   },
+   {
+    "name": "GeForce RTX 4090",
+    "score": 38012.0
+   },
+   {
+    "name": "GeForce RTX 5050",
+    "score": 16688.0
+   },
+   {
+    "name": "GeForce RTX 5060",
+    "score": 20578.0
+   },
+   {
+    "name": "GeForce RTX 5060 Ti 16GB",
+    "score": 22634.0
+   },
+   {
+    "name": "GeForce RTX 5060 Ti 8GB",
+    "score": 22634.0
+   },
+   {
+    "name": "GeForce RTX 5070",
+    "score": 28682.0
+   },
+   {
+    "name": "GeForce RTX 5070 Ti",
+    "score": 32329.0
+   },
+   {
+    "name": "GeForce RTX 5080",
+    "score": 35651.0
+   },
+   {
+    "name": "GeForce RTX 5090",
+    "score": 39033.0
+   },
+   {
+    "name": "Geforce Rtx 5060 Ti",
+    "score": 22634.0
+   },
+   {
+    "name": "Radeon RX 480",
+    "score": 8525.0
+   },
+   {
+    "name": "Radeon RX 550",
+    "score": 2699.0
+   },
+   {
+    "name": "Radeon RX 5500 XT",
+    "score": 9038.0
+   },
+   {
+    "name": "Radeon RX 5600 XT",
+    "score": 13374.0
+   },
+   {
+    "name": "Radeon RX 570",
+    "score": 14185.0
+   },
+   {
+    "name": "Radeon RX 5700",
+    "score": 14185.0
+   },
+   {
+    "name": "Radeon RX 5700 XT",
+    "score": 16016.0
+   },
+   {
+    "name": "Radeon RX 580",
+    "score": 8781.0
+   },
+   {
+    "name": "Radeon RX 580 8GB",
+    "score": 8781.0
+   },
+   {
+    "name": "Radeon RX 590",
+    "score": 9272.0
+   },
+   {
+    "name": "Radeon RX 6400",
+    "score": 7755.0
+   },
+   {
+    "name": "Radeon RX 6500 XT",
+    "score": 9619.0
+   },
+   {
+    "name": "Radeon RX 6600",
+    "score": 15030.0
+   },
+   {
+    "name": "Radeon RX 6600 XT",
+    "score": 16447.0
+   },
+   {
+    "name": "Radeon RX 6650 XT",
+    "score": 17087.0
+   },
+   {
+    "name": "Radeon RX 6700 XT",
+    "score": 19711.0
+   },
+   {
+    "name": "Radeon RX 6750 GRE",
+    "score": 20410.0
+   },
+   {
+    "name": "Radeon RX 6750 XT",
+    "score": 20704.0
+   },
+   {
+    "name": "Radeon RX 6800",
+    "score": 22044.0
+   },
+   {
+    "name": "Radeon RX 6800 XT",
+    "score": 25118.0
+   },
+   {
+    "name": "Radeon RX 6900 XT",
+    "score": 26630.0
+   },
+   {
+    "name": "Radeon RX 6950 XT",
+    "score": 28079.0
+   },
+   {
+    "name": "Radeon RX 7600",
+    "score": 16428.0
+   },
+   {
+    "name": "Radeon RX 7600 XT",
+    "score": 17370.0
+   },
+   {
+    "name": "Radeon RX 7700 XT",
+    "score": 22797.0
+   },
+   {
+    "name": "Radeon RX 7800 XT",
+    "score": 24482.0
+   },
+   {
+    "name": "Radeon RX 7900 GRE",
+    "score": 27454.0
+   },
+   {
+    "name": "Radeon RX 7900 XT",
+    "score": 29126.0
+   },
+   {
+    "name": "Radeon RX 7900 XTX",
+    "score": 31468.0
+   },
+   {
+    "name": "Radeon RX 9060 XT",
+    "score": 20146.0
+   },
+   {
+    "name": "Radeon RX 9060 XT 16GB",
+    "score": 20146.0
+   },
+   {
+    "name": "Radeon RX 9060 XT 8GB",
+    "score": 20146.0
+   },
+   {
+    "name": "Radeon RX 9070",
+    "score": 25373.0
+   },
+   {
+    "name": "Radeon RX 9070 GRE",
+    "score": 23218.0
+   },
+   {
+    "name": "Radeon RX 9070 XT",
+    "score": 26928.0
+   },
+   {
+    "name": "Radeon RX VEGA 56",
+    "score": 12911.0
+   },
+   {
+    "name": "Radeon RX VEGA 64",
+    "score": 13827.0
+   },
+   {
+    "name": "TITAN Xp",
+    "score": 18739.0
+   }
+  ]
+ },
+ "test": {
+  "n": 109,
+  "mape_pct": 19.792185508574217
+ }
+}

@@ -7,6 +7,11 @@ for everything else (motherboard, case, cooling, PSU).
 
 See `PLAN.md` for the full build plan, open risks, and rationale.
 
+**Web app:** https://victor920805.github.io/pc-price-estimator/ -- enter a PC's CPU, GPU, RAM and storage to get a
+suggested used price from the final eBay-calibrated model. It's a static page in `docs/` (GitHub Pages); its
+numbers come from `docs/model.json`, written by `src/export_web_model.py`, and match `predict_new_pcs.py`'s
+`pred_ebay_pooled` exactly on the 109-PC test set.
+
 ## Folder contents
 
 ```
@@ -72,6 +77,7 @@ python3 ../parse_ebay_pc_html.py ../data_v2/ebay_pcs_sold ../data/dev_ebay/ebay_
 ../.venv/bin/python ebay_model.py           # eBay-calibrated model, CV on the eBay dev set -> results/ebay_dev_eval.csv
 # Price the official eBay test set (PCs sold 2026-11-25 or later)
 ../.venv/bin/python predict_new_pcs.py ../data/test_ebay/ebay_test_pcs.csv   # -> results/test_predictions.csv
+../.venv/bin/python export_web_model.py   # final model -> docs/model.json for the web app
 ```
 
 Requires: pandas, numpy, scikit-learn, scipy (pinned in `requirements.txt`). On macOS with numpy 2.0,
