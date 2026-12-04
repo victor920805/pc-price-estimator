@@ -92,8 +92,7 @@ model uses sklearn's `HistGradientBoostingRegressor` instead; swap it in later i
      rows are seller asking prices, not real transactions, so they're excluded).
 - **Official eBay test set** (per the project proposal): ~100 real sold whole-PC listings, to be
   sold **2026-11-25 or later** (after every date in our training data), collected once the model is
-  frozen. **Not used anywhere in this repo
-  yet** -- the Jawa-based evaluation below is an interim check, not the final test result.
+  frozen. Collected 2026-12-03 and scored once -- see "Final eBay test set" below.
 
 ## The coverage-gap problem, and the fix
 
@@ -233,6 +232,28 @@ market x log(parts sum) term, so Jawa supplies how parts combine and eBay sets t
 (paired Wilcoxon p ≈ 0). Its errors have no systematic lean by price tier (median signed error within
 ±2% in every price quintile) or by prebuilt vs custom. `predict_new_pcs.py` outputs it as `pred_ebay_pooled`,
 trained on Jawa plus every dev PC not in the input file.
+
+## Final eBay test set (`results/test_predictions_summary.csv`)
+
+`data/test_ebay/ebay_test_pcs.csv`: **109 used US gaming PCs sold on eBay 2026-11-25 to 2026-12-03**, after
+every date in the training data, none of them in the dev set. Sources: the 3 generic searches in
+`ebay_sold_urls.md` plus "gaming pc", "gaming computer", "gaming desktop" and "custom gaming pc" (raw pages in
+`data_v2/ebay_pcs_test*/`). Same skip rules as the dev set. 73 PCs have full specs in the title; for 36 the
+missing specs were read from the listing's item specifics or title (`filled_from_listing` says which).
+Listings that still lacked specs are in `ebay_test_pcs_review.csv`. Scored once with `predict_new_pcs.py`:
+
+| Method | MAPE | Median APE | Within 20% | Median bias |
+|---|---|---|---|---|
+| **eBay-calibrated pooled Ridge** | **19.8%** | 14.5% | 66% | -10% |
+| Direct gradient boosting (Jawa) | 27.3% | 19.1% | 55% | +17% |
+| Hybrid (Ridge on parts sum + specs) | 27.8% | 19.3% | 51% | +15% |
+| Direct Ridge (Jawa) | 28.4% | 20.1% | 50% | +15% |
+| Parts sum + per-condition constant | 32.1% | 22.8% | 42% | +21% |
+
+The eBay-calibrated model holds its dev-set score (19.5% -> 19.8%) and beats the next best method by 7.5
+points (paired Wilcoxon p = 0.0006). It scores about the same on title-complete PCs (19.5%) and on PCs with
+specs filled from the listing (20.4%). Unlike on the dev set (median bias +1%), it now underprices the typical
+PC by about 10%, so prices may have risen since the training data or the test mix differs.
 
 ## Known limitations / open issues
 

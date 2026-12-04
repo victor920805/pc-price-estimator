@@ -124,6 +124,16 @@ Generic searches, the main source (about 40 PCs):
 | [gaming pc radeon](https://www.ebay.com/sch/179/i.html?_nkw=gaming+pc+radeon&LH_Sold=1&LH_Complete=1&LH_ItemCondition=3000&LH_PrefLoc=1&_ipg=240&_sop=13) |
 | [gaming pc gtx](https://www.ebay.com/sch/179/i.html?_nkw=gaming+pc+gtx&LH_Sold=1&LH_Complete=1&LH_ItemCondition=3000&LH_PrefLoc=1&_ipg=240&_sop=13) |
 
+Extra generic searches, **test set only** (added 2026-12-03 because the 3 above gave only ~87 usable PCs
+sold 11/25 or later):
+
+| search |
+|---|
+| [gaming pc](https://www.ebay.com/sch/179/i.html?_nkw=gaming+pc&LH_Sold=1&LH_Complete=1&LH_ItemCondition=3000&LH_PrefLoc=1&_ipg=240&_sop=13) |
+| [gaming computer](https://www.ebay.com/sch/179/i.html?_nkw=gaming+computer&LH_Sold=1&LH_Complete=1&LH_ItemCondition=3000&LH_PrefLoc=1&_ipg=240&_sop=13) |
+| [gaming desktop](https://www.ebay.com/sch/179/i.html?_nkw=gaming+desktop&LH_Sold=1&LH_Complete=1&LH_ItemCondition=3000&LH_PrefLoc=1&_ipg=240&_sop=13) |
+| [custom gaming pc](https://www.ebay.com/sch/179/i.html?_nkw=custom+gaming+pc&LH_Sold=1&LH_Complete=1&LH_ItemCondition=3000&LH_PrefLoc=1&_ipg=240&_sop=13) |
+
 Prebuilt brands, only until the set has **at least 10 prebuilts** (Jawa has just 37, so this is the
 part of the market we know least about):
 
