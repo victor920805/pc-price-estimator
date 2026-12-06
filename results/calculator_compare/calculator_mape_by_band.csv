@@ -1,0 +1,4 @@
+price_band,n,price_range,our_pred,pcgc_menu,pcgc_menu_good,pcgc_menu_best,pcgc_true,everycalc
+low third,43,$220-$599,21.83,29.24,34.18,23.58,37.52,26.19
+middle third,42,$600-$835,16.48,52.94,58.20,42.40,52.78,22.00
+high third,42,$850-$7500,18.47,58.97,63.56,51.67,57.47,34.20
