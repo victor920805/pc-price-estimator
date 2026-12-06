@@ -58,6 +58,7 @@ results/
   whole_pc_summary.csv      whole-PC MAPE/RMSE: global vs per-condition constant
   whole_pc_eval.csv         per-PC predictions and error on the Jawa validation set
   direct_vs_parts_sum.csv   bonus comparison: direct / hybrid whole-PC models vs parts sum
+  calculator_compare/       our model vs two online PC value calculators on the test set (own README)
 
 PLAN.md                  - full build plan and rationale (in Chinese)
 README.md                - this file
@@ -281,6 +282,16 @@ stated type are left out, since their boards come in both.
 The eBay-calibrated model beats the next best by 10.1 points (paired Wilcoxon p = 3e-6), and scores about the
 same with seller-stated (17.8%) and socket-derived (19.5%) RAM types. Knowing the RAM type helps: on the 65
 PCs that had no RAM type in the 109-PC test, its error drops from 20.5% to 19.2%.
+
+## Comparison with online PC value calculators (`results/calculator_compare/`)
+
+On the same 127 test PCs, our model's 19.0% MAPE beats both free calculators people would otherwise use:
+**EveryCalculators** (used-desktop calculator) **27.5%** and **PC Game Check** (PC Value Calculator) **46.9%**.
+Both are significantly worse (paired bootstrap, 95% intervals of their MAPE minus ours: +5.4 to +11.3 and
++22.7 to +32.6 points). Both sites are fixed depreciation formulas run in the browser, with no market data;
+we reproduced them in Python and checked the reproduction against the live sites on all 381 runs. PC Game Check
+underprices by 44% on average, and only 7% of PCs sold within its claimed ±15%. Method, assumptions and
+per-price-band results: `results/calculator_compare/README.md`.
 
 ## Known limitations / open issues
 
